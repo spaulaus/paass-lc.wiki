@@ -4,7 +4,7 @@ We forked from the [main repo](https://github.com/pixie16/paass) and dubbed this
 
 ## Original Introduction
 
-The Pixie Acquisition and Analysis Software Suite (PAASS) provides a harmonized data acquisition and analysis framework. The software contains its own UI. Giving all of the programs a unified look and feel. For adventurous developers there is 
+The [https://github.com/pixie16/paass](Pixie Acquisition and Analysis Software Suite) (PAASS) provides a harmonized data acquisition and analysis framework. The software contains its own UI. Giving all of the programs a unified look and feel. For adventurous developers there is 
 a "skeleton" that can be used to flesh out a unique data analysis program without needing to delve into unpacking data. 
 
 The
@@ -17,5 +17,4 @@ by XIA, LLC. The code processes a variety of different detector
 types, and has a modular format to handle a variety of experimental setups. 
 
 This code is the work of many people, their names are (hopefully) documented 
-in the codes they wrote. If your name is missing or you have a contribution, 
-please contact [@spaulaus](https://github.com/spaulaus). 
+in the codes they wrote.
