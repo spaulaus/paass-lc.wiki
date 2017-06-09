@@ -1,6 +1,7 @@
 # Pixie Acquisition and Analysis Software Suite - Laughing Conqueror Edition
-
-We forked from the [main repo](https://github.com/pixie16/paass) and dubbed this software PAASS - Laughing Conqueror Edition. This fork contains new work from various sources, which are unaffiliated with the University of Tennessee Experimental Nuclear Structure / Reactions Group. The lead developers for the project are @ksmith0 and @spaulaus.
+## Introduction
+We forked from the [main repo](https://github.com/pixie16/paass) and dubbed this software PAASS - Laughing Conqueror Edition. This fork contains new work from various sources, which are unaffiliated with the University of Tennessee Experimental Nuclear Structure / Reactions Group. The lead developers for the project are 
+[https://github.com/ksmith0](ksmith0) and [https://github.com/spaulaus](spaulaus).
 
 ## Original Introduction
 
