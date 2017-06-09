@@ -35,6 +35,8 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
         #include "ChanEvent.hpp"
 
 ## Formatting
+* To make formatting easier with vim, add the following comment to the end of the file 
+`// vim:expandtab:ts=3:sw=5:tw=130:fo+=t`
 * When using curly braces ({}) the opening brace will be on the same line as the call: 
         
         if(dosomething) {
