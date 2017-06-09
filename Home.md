@@ -1,11 +1,11 @@
-Pixie Acquisition and Analysis Software Suite
-=============================================
+#Pixie Acquisition and Analysis Software Suite - Laughing Conqueror Edition
 
-The Pixie Acquisition and Analysis Software Suite (PAASS) provides a 
-harmonized data acquisition and analysis framework. The software contains its
- own UI. Giving all of the programs a unified look and feel. For adventurous 
- developers there is a "skeleton" that can be used to flesh out a unique data
-  analysis program without needing to delve into unpacking data. 
+We forked from the [main repo](https://github.com/pixie16/paass) and dubbed this software PAASS - Laughing Conqueror Edition. This fork contains new work from various sources, which are unaffiliated with the University of Tennessee Experimental Nuclear Structure / Reactions Group. The lead developers for the project are @ksmith0 and @spaulaus.
+
+##Original Introduction
+
+The Pixie Acquisition and Analysis Software Suite (PAASS) provides a harmonized data acquisition and analysis framework. The software contains its own UI. Giving all of the programs a unified look and feel. For adventurous developers there is 
+a "skeleton" that can be used to flesh out a unique data analysis program without needing to delve into unpacking data. 
 
 The
 [Experimental Nuclear Structure Group](http://www.phys.utk.edu/expnuclear/) 
