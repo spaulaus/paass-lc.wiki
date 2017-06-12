@@ -44,17 +44,16 @@ This parameter is the most critical for the energy computation. It compensates f
 # Timing
 
 # Typical Parameters
-| Pixie Parameter Name | VANDLE | Plastic Scint | Ge (Clover) | SiPm (Fast) | TAC   | Logic | CsI   | LaBr3 | BaF2  |
-|----------------------|--------|---------------|-------------|-------------|-------|-------|-------|-------|-------|
-| ENERGY_FLATTOP       | 0.048  | 0.048         | 0.768       | 0.048       | 1.024 | 0.096 | 0.048 | 0.045 | 0.528 |
-| ENERGY_RISETIME      | 0.128  | 0.128         | 4.864       | 0.064       | 1.024 | 1.008 | 0.48  | 0.576 | 1.504 |
-| SLOW_FILTER_RANGE    | 1      | 1             | 4           | 1           | 4     | 1     | 1     | 1     | 1     |
-| TAU                  | 0.01   | 0.01          | 46          | 0.002       | 1000  | 1000  | 0.63  | 0.04  | 0.9   |
-| TRACE_DELAY          | 0.344  | 0.2           | --          |             | --    | --    | --    | 0.2   | --    |
-| TRACE_LENGTH         | 0.496  | 0.496         | --          |             | --    | --    | --    | 0.496 | --    |
-| TRIGGER_FLATTOP      | 0      | 0             | 0           | 0           | 0.504 | 0     | 0.072 | 0.016 | 0.104 |
-| TRIGGER_RISETIME     | 0.104  | 0.104         | 0.56        | 0.04        | 0.104 | 0.104 | 0.104 | 0.08  | 0.4   |
-| TRIGGER_THRESHOLD    | 2      | 4             | 60          | 40          | 5     | 60    | 25    | 100   | 20    |
+| Pixie Parameter Name | VANDLE | Plastic Scint | Ge (Clover) | SiPm (Fast) | TAC   | Logic | CsI   | LaBr3 | BaF2  |  Si   |
+|----------------------|--------|---------------|-------------|-------------|-------|-------|-------|-------|-------|-------|
+| ENERGY_FLATTOP       | 0.048  | 0.048         | 0.768       | 0.048       | 1.024 | 0.096 | 0.048 | 0.045 | 0.528 | 1.982 |
+| ENERGY_RISETIME      | 0.128  | 0.128         | 4.864       | 0.064       | 1.024 | 1.008 | 0.48  | 0.576 | 1.504 | 6.114 |
+| SLOW_FILTER_RANGE    | 1      | 1             | 4           | 1           | 4     | 1     | 1     | 1     | 1     | 4     |
+| TAU                  | 0.01   | 0.01          | 46          | 0.002       | 1000  | 1000  | 0.63  | 0.04  | 0.9   | 40    |
+| TRACE_DELAY          | 0.344  | 0.2           | --          |             | --    | --    | --    | 0.2   | --    | --    |
+| TRACE_LENGTH         | 0.496  | 0.496         | --          |             | --    | --    | --    | 0.496 | --    | --    |
+| TRIGGER_FLATTOP      | 0      | 0             | 0           | 0           | 0.504 | 0     | 0.072 | 0.016 | 0.104 | 0.104 |
+| TRIGGER_RISETIME     | 0.104  | 0.104         | 0.56        | 0.04        | 0.104 | 0.104 | 0.104 | 0.08  | 0.4   | 0.4   |
+| TRIGGER_THRESHOLD    | 2      | 4             | 60          | 40          | 5     | 60    | 25    | 100   | 20    | 200   |
 
 **NOTE 1 - These parameters are all given in us.**
-**NOTE 2 - The parameters for the Ge (Clover) will work equally well for Si detectors or any other pre-amp signals.**
