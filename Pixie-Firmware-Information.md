@@ -1,15 +1,15 @@
-#General Information
+# General Information
 We obtain the firmware for the Pixie16 modules directly from XIA. This 
 firmware contains proprietary information. If you are working with the UTK 
 group, you may be able to obtain a copy of the firmware from your contact. 
 Otherwise you will need to contact XIA directly. 
 
-##Firmware Files
-###FPGA
+## Firmware Files
+### FPGA
 * firmware/fippixie16_XXXX.bin
 * firmware/syspixie16_XXXX.bin
 
-###DSP
+### DSP
 * dsp/Pixie16DSP_XXXX.var
 * sdp/Pixie16DSP_XXXX.ldr
 
@@ -19,7 +19,7 @@ rejection, etc. **XIA recommends alwyas using the most recent firmware
 version.** Some detector systems (e.g. VANDLE) have specialized firmware. 
 These firmware are discussed below.  
 
-##Currently Recognized DSP Firmware
+## Currently Recognized DSP Firmware
 Unless otherwise specified, each one of these releases marks a change in the 
 List Mode Data (LMD) format. These version numbers are used in conjunction 
 with the sampling frequency and the bit resolution to decode and analyze data. 
@@ -37,10 +37,10 @@ with the sampling frequency and the bit resolution to decode and analyze data.
 
 **NOTE : 30474, 30980 and 30981 have identical data formats.**
 
-#Specific firmware versions
+# Specific firmware versions
 These firmware revisions were developed specifically for an experiment or for
  a detector system.
-##VANDLE
+## VANDLE
 * 08 Nov 2012
 * 09 Oct 2014 - VANDLE v1.2 - Released for ATLAS 2014 - Added double ended Beta detectors.
 * 25 Nov 2014 - VANDLE v1.2 - Released for 19F(a,n) at HRIBF - Extended timing windows to maximum memory sizes.
