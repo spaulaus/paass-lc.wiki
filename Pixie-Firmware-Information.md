@@ -1,0 +1,47 @@
+#General Information
+We obtain the firmware for the Pixie16 modules directly from XIA. This 
+firmware contains proprietary information. If you are working with the UTK 
+group, you may be able to obtain a copy of the firmware from your contact. 
+Otherwise you will need to contact XIA directly. 
+
+##Firmware Files
+###FPGA
+* firmware/fippixie16_XXXX.bin
+* firmware/syspixie16_XXXX.bin
+
+###DSP
+* dsp/Pixie16DSP_XXXX.var
+* sdp/Pixie16DSP_XXXX.ldr
+
+These files are specific to a certain type of module (ADC resolution and 
+clock speed). The triggering schemes, list mode data formats, pile-up 
+rejection, etc. **XIA recommends alwyas using the most recent firmware 
+version.** Some detector systems (e.g. VANDLE) have specialized firmware. 
+These firmware are discussed below.  
+
+##Currently Recognized DSP Firmware
+Unless otherwise specified, each one of these releases marks a change in the 
+List Mode Data (LMD) format. These version numbers are used in conjunction 
+with the sampling frequency and the bit resolution to decode and analyze data. 
+
+| Version Number | Release Date  | Sampling Frequencies | Bit Resolutions | 
+|:---:|:---:|:---:|:---:|
+| 17562 | 15 Dec 2010 | 100       | 12 |
+| 20466 | 26 Sep 2011 | 250       | 12 |
+| 27361 | 11 Jun 2013 | 250       | 12 |
+| 29432 | 15 Feb 2014 | 100, 250, 500 | 12, 14 |
+| 30474 | 28 Jul 2014 | 100, 250, 500 | 12, 14 |
+| 30980 | 01 Oct 2014 | 100, 250, 500 | 12, 14 |
+| 30981 | 01 Oct 2014 | 100, 250, 500 | 12, 14 |
+| 39432 | 08 Mar 2016 | 100, 250, 500 | 12, 14, 16 |
+
+**NOTE : 30474, 30980 and 30981 have identical data formats.**
+
+#Specific firmware versions
+These firmware revisions were developed specifically for an experiment or for
+ a detector system.
+##VANDLE
+* 08 Nov 2012
+* 09 Oct 2014 - VANDLE v1.2 - Released for ATLAS 2014 - Added double ended Beta detectors.
+* 25 Nov 2014 - VANDLE v1.2 - Released for 19F(a,n) at HRIBF - Extended timing windows to maximum memory sizes.
+* 02 Feb 2016 - VANDLE v1.3 - Released for HRIBF 2016 - Added single ended neutron detectors and gamma ray trace rejection.
