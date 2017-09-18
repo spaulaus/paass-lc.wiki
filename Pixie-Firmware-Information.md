@@ -26,22 +26,24 @@ with the sampling frequency and the bit resolution to decode and analyze data.
 
 | Version Number | Release Date  | Sampling Frequencies | Bit Resolutions | 
 |:---:|:---:|:---:|:---:|
-| 17562 | December 15, 2010 | 100       | 12 |
-| 20466 | September 26, 2011 | 250       | 12 |
-| 27361 | Jun 11, 2013 | 250       | 12 |
-| 29432 | February 15, 2014 | 100, 250, 500 | 12, 14 |
-| 30474 | July 28, 2014 | 100, 250, 500 | 12, 14 |
-| 30980 | October 1, 2014 | 100, 250, 500 | 12, 14 |
-| 30981 | October 1, 2014 | 100, 250, 500 | 12, 14 |
-| 39432 | March 8, 2016 | 100, 250, 500 | 12, 14, 16 |
+| 17562 | 12/15/2010 | 100       | 12 |
+| 20466 | 09/26/2011 | 250       | 12 |
+| 27361 | 06/11/2013 | 250       | 12 |
+| 29432 | 02/15/2014 | 100, 250, 500 | 12, 14 |
+| 30474 | 07/28/2014 | 100, 250, 500 | 12, 14 |
+| 30980 | 10/01/2014 | 100, 250, 500 | 12, 14 |
+| 30981 | 10/01/2014 | 100, 250, 500 | 12, 14 |
+| 31431 | 11/24/2016 | 100, 250, 600 | 12, 14, 16 |
+| 36100 | 03/08/2016 | 100, 250, 500 | 12, 14, 16 |
+**NOTE : 30474, 30980, 30981, and 34688 have identical data formats.**
 
 **NOTE : 30474, 30980 and 30981 have identical data formats.**
 
 # Specific firmware versions
 These firmware revisions were developed specifically for an experiment or for
  a detector system.
-## VANDLE
-* 08 Nov 2012
-* 09 Oct 2014 - VANDLE v1.2 - Released for ATLAS 2014 - Added double ended Beta detectors.
-* 25 Nov 2014 - VANDLE v1.2 - Released for 19F(a,n) at HRIBF - Extended timing windows to maximum memory sizes.
-* 02 Feb 2016 - VANDLE v1.3 - Released for HRIBF 2016 - Added single ended neutron detectors and gamma ray trace rejection.
+##VANDLE
+* 2012-11-08
+* 2014-10-09 - VANDLE v1.2 - Released for ATLAS 2014 - Added double ended Beta detectors.
+* 2014-11-25 - VANDLE v1.2 - Released for 19F(a,n) at HRIBF - Extended timing windows to maximum memory sizes.
+* 2016-02-02 - VANDLE v1.3 - Released for HRIBF 2016 - Added single ended neutron detectors and gamma ray trace rejection.
