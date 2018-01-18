@@ -1,6 +1,8 @@
-DAMM Histograms are a data format that is capable of being read by the ORNL Physics Division graphical plotting program called DAMM. This program is currently available as part of the [UPAK Analysis Software](https://www.phy.ornl.gov/computing/daqsupport.html).
+DAMM Histograms are a data format that is capable of being read by the ORNL Physics Division graphical plotting program 
+called DAMM. This program is currently available as part of the 
+[UPAK Analysis Software](https://www.phy.ornl.gov/computing/daqsupport.html).
 
-A manual for DAMM is available at http://www.phy.anl.gov/gammasphere/doc/damm.txt.
+A manual for DAMM is available [here](http://www.phy.anl.gov/gammasphere/doc/damm.txt).
 
 DAMM requires two input files, and a third is often produced.
 * `.his` (Required) - Contains the data values for each histograms.

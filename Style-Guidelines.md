@@ -1,4 +1,8 @@
-Unfortunately, there is no one universal coding standard for C++. Depending on who you ask you will find different rules on how to style things. As a base for this discussion I refer you to [C++ Coding Standard](http://www.possibility.com/Cpp/CppCodingStandard.html). This guide has in general some of the more common style choices we have in this software. The list below details some of the exceptions and summaries to this style. 
+Unfortunately, there is no one universal coding standard for C++. Depending on who you ask you will find different rules
+on how to style things. As a base for this discussion I refer you to 
+[C++ Coding Standard](http://www.possibility.com/Cpp/CppCodingStandard.html). This guide has in general some of the more 
+common style choices we have in this software. The list below details some of the exceptions and summaries to this 
+style. 
 
 ## Classes 
 * Classes are things: `ExampleClass`
@@ -9,18 +13,22 @@ Unfortunately, there is no one universal coding standard for C++. Depending on w
 * The order of class methods/variables will be public, protected, private
 
 ## Naming Things
-* New Experiment Processors will be named after the experiment number, identifier, etc. Failing that use the facility and the date. Examples: IS600Processor, JaeaDec2015Processor, etc. 
-* New Detector Processors will be named after the type of detector that they are processing. Ex. VandleProcessor, DssdProcessor, etc. **make sure that you are not duplicating things that can be handled in other processors**
+* New Experiment Processors will be named after the experiment number, identifier, etc. Failing that use the facility 
+and the date. Examples: IS600Processor, JaeaDec2015Processor, etc. 
+* New Detector Processors will be named after the type of detector that they are processing. Ex. VandleProcessor, 
+DssdProcessor, etc. **make sure that you are not duplicating things that can be handled in other processors**
 * Variables have names like `myVariable`
-* Namespaces like `thisNamespace`
+* Namespaces like `ThisNamespace`
 * Acronyms only have the first letter capitalized: `DssdProcessor`. **Exception** if starting a variable `dssdHit`.
 * Global CONSTANT variables can have forms like `CONSTANT_VARIABLE`
 * Fortran functions called as `func_()`
 * Files with extensions `.cpp`, `.hpp`, `.f`, `.xml`
-* Generic index variables use `i,j,k` or more explicit names such as `mod, ch`; if you need more, consider reorganizing your code
+* Generic index variables use `i,j,k` or more explicit names such as `mod, ch`; if you need more, consider reorganizing 
+your code
 * Enumeration types like `EColors` with members `{BLUE, RED, ORANGE}`
 * Typedefs with simple names like `word_t`
-* Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) vs. energy (x))
+* Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) 
+vs. energy (x))
 
 ## Includes
 * **Every** include file (.hpp) must have an include guard. Include guards take the following form: `_PAASS_FILENAME_HPP_`.
