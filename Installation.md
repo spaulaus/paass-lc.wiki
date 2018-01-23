@@ -117,7 +117,7 @@ boot.
 ```
 cd /etc/systemd/system
 wget https://raw.githubusercontent.com/spaulaus/paass-laughing-conqueror/master/Share/plx/systemd/plx.service
-chmod 755 /etc/systemd/system/plx.service
+chmod 644 /etc/systemd/system/plx.service
 systemctl enable plx
 ```
 
