@@ -1,7 +1,8 @@
-#Introduction
-Unit tests test functions. Functions have the same definition as in mathematics : F(X) = Y. The unit test will check to make sure that this equation always holds true. 
+# Introduction
+Unit tests test functions. Functions have the same definition as in mathematics : F(X) = Y. The unit test will check to 
+make sure that this equation always holds true. 
 
-#Example
+# Example
 Consider a function that adds two numbers:
 
 ```c++
@@ -19,13 +20,14 @@ TEST(Add) {
     CHECK_EQUAL(a+b, Add(a,b));
 }
 ```
-What we would like to do is make sure that we have error handling in all of the functions. We can modify the above example to be this
+What we would like to do is make sure that we have error handling in all of the functions. We can modify the above 
+example to be this
 
 ```c++
 double AddPositiveNumbers (const double &a, const double &b) {
     return a + b;
 }
-
+ 
 TEST(AddPositiveNumbers) {
     double a = 4.;
     double b = -5.;

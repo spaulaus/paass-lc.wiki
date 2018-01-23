@@ -31,21 +31,26 @@ Global scan parameters are setup here. Required fields are:
 
         <EnergyContraction value="x" /> 
 
-  OBSOLETE, please do not use energy contraction (consider calibration instead), however if needed for backward   compatibility put here floating point number
+  OBSOLETE, please do not use energy contraction (consider calibration instead), however if needed for backward 
+  compatibility put here floating point number
 * Path :
         <Path>relatative_path</Path> 
 
-  where 'relative_path' is a path to the other configurations files not included into this xml document. At the moment only qdc.txt is not incorporated into this file. relative_path must end with '/' unless is empty (which then points to the   current directory).
+  where 'relative_path' is a path to the other configurations files not included into this xml document. At the moment 
+  only qdc.txt is not incorporated into this file. relative_path must end with '/' unless is empty (which then points to 
+  the current directory).
 
 * NumOfTraces :
 
         <NumOfTraces value="x" /> 
 
-where x is unsigned integer giving the maximum number of traces in 2D traces histograms. This number is rounded up to the power of 2, since DAMM histograms must have such sizes
+where x is unsigned integer giving the maximum number of traces in 2D traces histograms. This number is rounded up to 
+the power of 2, since DAMM histograms must have such sizes
 
 
 ##Rejection Region
-The Reject node isn't for people who have flunked out, but for the rejection of specific time regions of the LDF. For example, if the beam cut out at the end of your run but still want to use the first five minutes you can define
+The Reject node isn't for people who have flunked out, but for the rejection of specific time regions of the LDF. For 
+example, if the beam cut out at the end of your run but still want to use the first five minutes you can define
  
         <Time start="300" end="16000"/> 
 
@@ -121,9 +126,11 @@ Simply repeat this process for each Processor and Analyzer that you would like t
 * CfdAnalyzer
 
 #Map Node
-This section replaces the map.txt (map2.txt) and cal.txt files. For each channel in each module that you want to use in analysis you must assign some physical detector type (and subtype) which is known to the pixie_scan (see DetectorLibrary.cpp). A channel may be also calibrated (by default a raw channel number from adc is used) or corrected against walk (by default walk correction is equal to 0).
+For each channel in each module that you want to use in analysis you must assign some physical detector type 
+and subtype. A channel may have calibrations, energy/time walk corrections.
 
-The root element (<Map>) may have attributes changing the verbosity level during loading of the configuration in this section :
+The root element (\<Map>) may have attributes changing the verbosity level during loading of the configuration in this 
+section :
 
     verbose_map - output loaded modules and channels
     verbose_calibration - Output energy calibration information
@@ -134,7 +141,7 @@ Each attribute default to False, if change to True will show more messages conce
 ##Calibrations
 ###Energy :
 * raw : non-calibrated (also used when no calibration specified)
-* off : turn channel off (returns always 0)
+* off : turn channel off (always returns 0)
 * linear : requires 2 parameters
 * quadratic : requires 3 parameters
 * cubic : a third order polynomial correction, requires 4 parameters
@@ -142,14 +149,20 @@ Each attribute default to False, if change to True will show more messages conce
 * hyplin : f(x) = a0/x + a1 + a2*x , suitable if problems with low channels are encountered - requires 3 parameters
 
 ###Time Walk :
-* None : returns always 0
-* A : f(x) = a0 + a1 / (a2 + x) + a3 * exp(-x/a4), derived for the ge detectors at 85-86Ga experiment - requires 5 parameters
-* B1 : f(x) = a0 + (a1 + a2 / (x + 1)) * exp(-x / a4) This model was developed for the ge detectors at 93Br experiment. Use it for the low energy part of spectra. For the high energy part use B2 model.
-* B2 f(x) = a0 + a1 * exp(-x / a2) This function is the second part of 'B' model developed for the 93Br experiment Note that walk models parameters are intended to operate on natural units i.e. raw channel numbers and pixie time tics.
+* None : Always returns 0
+* A : f(x) = a0 + a1 / (a2 + x) + a3 * exp(-x/a4), derived for the ge detectors at 85-86Ga experiment - requires 5 
+parameters
+* B1 : f(x) = a0 + (a1 + a2 / (x + 1)) * exp(-x / a4) This model was developed for the ge detectors at 93Br experiment. 
+Use it for the low energy part of spectra. For the high energy part use B2 model.
+* B2 f(x) = a0 + a1 * exp(-x / a2) This function is the second part of 'B' model developed for the 93Br experiment Note 
+that walk models parameters are intended to operate on natural units i.e. raw channel numbers and pixie time tics.
 
-Both calibration and walk correction operate on some range and there might be any number of ranges defined for the channel. The code does not check if a range overlaps with another. For a given channel number the first (in order of appearance) matching range will be used.
+Both calibration and walk correction operate on some range and there might be any number of ranges defined for the 
+channel. The code does not check if a range overlaps with another. For a given channel number the first (in order of 
+appearance) matching range will be used.
 
-If no min/max is specified, a 0 to infinity range is assumed (where infinity is a largest double precision floating point number on a given machine).
+If no min/max is specified, a 0 to infinity range is assumed (where infinity is a largest double precision floating 
+point number on a given machine).
 
 ##Map Example
 An example below shows the main features of the Map node.
@@ -181,9 +194,12 @@ An example below shows the main features of the Map node.
 #Time Calibrations
 See the [[Time Calibrations]] section for more detailed information about the various parameters in this calibration.
 
-The time calibrations are for the alignment of detectors that use the high resolution timing algorithms in space and time. This includes all the VANDLE Bars, liquid scintillators, etc. Eventually, this will be updated and expanded based on different VANDLE orientations (i.e. parallel/perpendicular to beam).
+The time calibrations are for the alignment of detectors that use the high resolution timing algorithms in space and 
+time. This includes all the VANDLE Bars, liquid scintillators, etc. Eventually, this will be updated and expanded based 
+on different VANDLE orientations (i.e. parallel/perpendicular to beam).
 
-NOTE: We currently do no error checking to make sure that an equivalent bar is defined in the Map. In such an event the code will simply return a calibration of zero for all of the possible corrections.
+NOTE: We currently do no error checking to make sure that an equivalent bar is defined in the Map. In such an event the 
+code will simply return a calibration of zero for all of the possible corrections.
 
      <TimeCalibration verbose_timing="False">
          <Vandle>
@@ -198,7 +214,9 @@ NOTE: We currently do no error checking to make sure that an equivalent bar is d
      </TimeCalibration>
 
 #Tree Correlator Node
-Create here tree of "places" build of <Place> elements for your experiment. This will define coincidence logic, correlations, etc. See the [[Tree Correlator]] for more details on setting up this node.
+Create here tree of "places" build of <Place> elements for your experiment. This will define coincidence logic, 
+correlations, etc. See the [[Tree Correlator]] for more details on setting up this node.
 
 #Notebook
-Configuration of Notebook object that saves handy notes (things that are not easy to present on graph e.g. single event details) file - file in which the notes are saved mode - 'a' for append, 'r' - for replace mode
+Configuration of Notebook object that saves handy notes (things that are not easy to present on graph e.g. single event 
+details) file - file in which the notes are saved mode - 'a' for append, 'r' - for replace mode

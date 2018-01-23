@@ -92,33 +92,42 @@ cd Driver
 ```
 
 ## Load / Unload the PLX Driver
+### Startup Service (recommended)
+Most modern distributions use systemd to control their services. Systemd replaces the old init.d system. We will only
+provide instructions on installing the boot scripts for systemd.
+
+**Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to 
+guarantee proper communication.
+
+#### plx.service installation  
+```bash
+cd /etc/systemd/system
+wget https://raw.githubusercontent.com/spaulaus/paass-laughing-conqueror/master/Share/plx/systemd/plx.service
+echo -e '#!/bin/bash' | cat - /opt/plx/current/Bin/Plx_load > /tmp/out && mv /tmp/out /opt/plx/current/PlxSdk/Bin/Plx_load
+echo -e '#!/bin/bash' | cat - /opt/plx/current/Bin/Plx_unload > /tmp/out && mv /tmp/out /opt/plx/current/PlxSdk/Bin/Plx_unload
+systemctl enable plx
+systemctl start plx
+```
+
+**Note:** We need to add a [hashpling](https://en.wikipedia.org/wiki/Shebang_(Unix)) to the top of `Plx_load/unload`.
+The hashpling tells systemd that we want to run the scripts using bash. Without the hashplings plx.service will fail 
+to load.  
+
+### Manually
 The following section describes how to load or unload the PLX driver. This does not need to be done during installation,
 but is required prior to attempting to communicate with a Pixie16 system. Instead of performing the following procedure
 we suggest you setup a [startup service](#startup-service) that loads the driver when the computer boots.
 
-The PLX driver can be loaded / unloaded by using the `Bin/Plx_load` or `Bin/Plx_unload` commands. The `PLX_SDK_DIR` 
-environment variable must be set. We can use the following command to set the variable for one time use and run the 
-command.
+`Plx_load` or `Plx_unload` are bash scripts that provide the ability to load or unload the drivers. The `PLX_SDK_DIR` 
+environment variable must be set before these scripts are run. We can use the following command to set the variable for 
+one time use and run the command.
 ```
 PLX_SDK_DIR=/opt/plx/current/PlxSdk /opt/plx/current/PlxSdk/Bin/Plx_load 9054
 ```
 
-## Startup Service
-It is suggested that loading of the driver is installed as a service that runs at boot. There are two options for a boot
-time installation, init.d and systemd, only one is necessary. Most modern distros use systemd; we will only 
-provide instructions for this system. 
-**Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to 
-guarantee proper communication.
-### systemd
-We have provided a short boot time 
-[systemd script](https://raw.githubusercontent.com/spaulaus/paass-laughing-conqueror/master/Share/plx/systemd/plx.service). 
-To use this script simply follow the steps below to install the file to `/etc/systemd/system` and enable it for use at 
-boot.
-```
-cd /etc/systemd/system
-wget https://raw.githubusercontent.com/spaulaus/paass-laughing-conqueror/master/Share/plx/systemd/plx.service
-chmod 644 /etc/systemd/system/plx.service
-systemctl enable plx
+To set the variable permanently, you can add the following line to your bashrc: 
+```bash
+echo "PLX_SDK_DIR=/opt/plx/current/PlxSdk" >> ~/.bashrc
 ```
 
 ***
