@@ -4,7 +4,10 @@ on how to style things. As a base for this discussion I refer you to
 common style choices we have in this software. The list below details some of the exceptions and summaries to this 
 style. 
 
-## Classes 
+# IDE
+It's highly recommended that you use an IDE for development. They can help alleviate 90% of the most common programming headaches. I use [CLion](https://www.jetbrains.com/clion/). Here are my style settings for CLion: [download](https://drive.google.com/uc?export=download&id=1UXhX_ZHJ5vzO7KXuuhTbm99sK6Ncy2h-). 
+
+# Classes 
 * Classes are things: `ExampleClass`
 * Methods/functions are actions : `DoSomething()`
 * Implementation of classes in files with the same name as the class: `VandleProcessor` defined in VandleProcessor.hpp/cpp
@@ -12,7 +15,7 @@ style.
 * Private class variables and members are appended with an underscore `myVariable_`
 * The order of class methods/variables will be public, protected, private
 
-## Naming Things
+# Naming Things
 * New Experiment Processors will be named after the experiment number, identifier, etc. Failing that use the facility 
 and the date. Examples: IS600Processor, JaeaDec2015Processor, etc. 
 * New Detector Processors will be named after the type of detector that they are processing. Ex. VandleProcessor, 
@@ -30,23 +33,25 @@ your code
 * Spectrum IDs use namespaces as appropriate and constant names like `D_ENERGY` (1D) or `DD_TIME_ENERGY` (2D, time (y) 
 vs. energy (x))
 
-## Includes
+# Includes
 * **Every** include file (.hpp) must have an include guard. Include guards take the following form: `_PAASS_FILENAME_HPP_`.
-* Includes should be ordered by system wide and then code specific and be alphabetical. 
-* C include and C++ includes should be separated 
+* Includes should be ordered according to
+  - The Header for the source file
+  - Other headers in the project
+  - Other libraries' Headers (e.g. ROOT)
+  - C++ system files (e.g. vector)
+  - C system files (e.g. ctime)
+* Includes should be grouped by their packages
 
-        #include <iostream>
-        #include <vector>
-        
-        #include <cmath>
-        
-        #include "ChanEvent.hpp"
-
-## Formatting
-* To make formatting easier with vim, add the following comment to the end of the file 
-```
-// vim:expandtab:ts=4:sw=4:tw=130:fo+=t
-```
+# Formatting
+* To make formatting easier with vim, **DO NOT** add the following comment to the end of the file 
+  ```c++
+  // vim: expandtab tabstop=4 shiftwidth=4 softtabstop=4 autoindent
+  ```
+  Instead follow one of the examples here, to set a directory dependent style for vim.
+  - https://stackoverflow.com/a/456889
+  - https://vi.stackexchange.com/a/2134
+  - https://vi.stackexchange.com/a/288
 * When using curly braces ({}) the opening brace will be on the same line as the call: 
         
         if(dosomething) {
