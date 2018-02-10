@@ -1,7 +1,7 @@
 # Introduction
 **[Joel Marshall](https://github.com/joelmdev), CEO, [Tusk Software](https://tusksoft.com) graciously provided this document under the MIT License.**
 
-You can obtain the gitscripts described in this document from his [official repository](https://github.com/joelmdev/gitscripts). 
+You can obtain the git scripts described in this document from his [official repository](https://github.com/joelmdev/gitscripts). 
 
 We have done some formatting and editing, but the core tenants of the workflow are identical to the original. 
 
