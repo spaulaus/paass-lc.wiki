@@ -1,21 +1,30 @@
-# Pixie Acquisition and Analysis Software Suite - Laughing Conqueror Edition
-## Introduction
-We forked from the [main repo](https://github.com/pixie16/paass) and dubbed this software PAASS - Laughing Conqueror Edition. This fork contains new work from various sources, which are unaffiliated with the University of Tennessee Experimental Nuclear Structure / Reactions Group. The lead developers for the project are 
-[ksmith0](https://github.com/ksmith0) and [spaulaus](https://github.com/spaulaus).
+# Introduction
+The PAASS - Laughing Conqueror provides a harmonized data acquisition and analysis framework. The software programs have a consistent look and feel. For adventurous developers, we provide a Skeleton you can use to flesh out a unique data analysis program.
 
-## Original Introduction
+We forked **PAASS - Laughing Conqueror** from the [main repository](https://github.com/pixie16/paass) to achieve different development goals : 
 
-The [Pixie Acquisition and Analysis Software Suite](https://github.com/pixie16/paass) (PAASS) provides a harmonized data acquisition and analysis framework. The software contains its own UI. Giving all of the programs a unified look and feel. For adventurous developers there is 
-a "skeleton" that can be used to flesh out a unique data analysis program without needing to delve into unpacking data. 
+1. Create a scientific software package that adheres to modern programming practices. 
+2. Create tests for the acquisition and analysis software to ensure accurate results. 
+3. Provide an extensible framework that others can use to run experiments.
 
-The
-[Experimental Nuclear Structure Group](http://www.phys.utk.edu/expnuclear/) 
-at the 
-[University of Tennessee at Knoxville](http://www.utk.edu/) leads the 
-software development. The software acquires and analyzes data obtained from the 
-[DGF Pixie-16](http://www.xia.com/DGF_Pixie-16.html) series digitizers produced 
-by XIA, LLC. The code processes a variety of different detector 
-types, and has a modular format to handle a variety of experimental setups. 
+We will accomplish those goals by
 
-This code is the work of many people, their names are (hopefully) documented 
-in the codes they wrote.
+1. Testing components (unit tests)
+2. Performance enhancements
+3. Documentation
+4. UX
+
+## Development team:
+The lead Development Team has worked on the original software for a combined 12 years. 
+* [ksmith0](https://github.com/ksmith0) 
+* [spaulaus](https://github.com/spaulaus).
+
+### Contributors
+This code is the work of many people, their names are (hopefully) documented in the codes they wrote.
+
+# Current Build Status
+Branch | Build status
+---------|-------------:
+Master | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=master)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
+Test | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=test)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
+Dev | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=dev)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
