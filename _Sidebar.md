@@ -1,12 +1,12 @@
 * [[Home]]
-* Quick Start
+* [[Quick Start]]
   * [utkscan](Quick-Start-UTKScan)
 * [[FAQ]]
 * [[Installation]]
     * [DAQ](Installation)
     * [Scan](Installing-Utkscan)
     * [Third Party Packages](Third-Party-Packages)
-* Configuration
+* [[Configuration]]
     * Acquisition
         * [Firmware](Pixie-Firmware-Information)
         * [Parameters](Pixie16-Parameters)
