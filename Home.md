@@ -1,5 +1,5 @@
 # Introduction
-The PAASS - Laughing Conqueror provides a harmonized data acquisition and analysis framework. The software programs have a consistent look and feel. For adventurous developers, we provide a Skeleton you can use to flesh out a unique data analysis program.
+The **PAASS - Laughing Conqueror** provides a harmonized data acquisition and analysis framework. The software programs have a consistent look and feel. For adventurous developers, we provide a Skeleton you can use to flesh out a unique data analysis program.
 
 We forked **PAASS - Laughing Conqueror** from the [main repository](https://github.com/pixie16/paass) to achieve different development goals : 
 
