@@ -208,7 +208,11 @@ git push origin :feature-[descriptor]
 ```
 
 ## Hotfix branches
-NOTE: The release manager will need to be consulted when creating and merging hotfix branch. These branches should be used very sparingly. Hotfix branches are required when a production bug needs to be squashed before the next production release (ie, before the next time development is merged up into master). Assuming progress on the master branch halts while the hotfix is in progress, the process for creating, developing, merging, and deleting a hotfix branch is as follows:
+_**NOTE:** The release manager will need to be consulted when creating and merging hotfix branch. These branches should be used sparingly._
+
+Hotfix branches are required when a production bug needs to be squashed before the next production release (ie, before the next time development is merged up into master). Assuming progress on the master branch halts while the hotfix is in progress, the process for creating, developing, merging, and deleting a hotfix branch follows.
+
+### Step 1 - Update Local Master Branch
 Switch to master branch and ensure it is up to date
 ```
 git fetch --all --prune
@@ -219,7 +223,8 @@ or
 ```
 git gup master
 ```
-Create hotfix branch off of master
+
+### Step 2 - Create hotfix branch
 ```
 git checkout -b hotfix-[descriptor]
 ```
@@ -227,21 +232,26 @@ or
 ```
 git cob hotfix-[descriptor]
 ```
-Commit code as needed
+
+### Step 3 - Commit code as needed
 ```
 git commit –a –m “your commit message” 
 ```
-Push branch to remote repo only if needed
+
+### Step 4 - Push branch to remote repo only if needed
 ```
 git push -u origin hotfix-[descriptor]
 ```
+### Step 5 - Deploy for testing
 Deploy branch to the appropriate server for testing. Use production server only when bug cannot be otherwise reproduced or the bug is critical. On development/production server:
 ```
 git fetch --all --prune
 git checkout hotfix-[descriptor]
 ```
-For the sake of brevity and DRYness, see step 5 for “feature branches” above, replacing “dev” with “master”. A hotfix branch should not be a long running branch, and as such this step should not be necessary in most scenarios.
+### Step 6 - Keep Feature Branch Updated with Master
+For the sake of brevity and DRYness, see step 4 for “feature branches” above, replacing “dev” with “master”. A hotfix branch should not be a long running branch, and as such this step should not be necessary in most scenarios.
  
+### Step 7 - Deploy Hotfix to Master
 Once you are satisfied with the fix, you will need to ensure it is up to date with the latest version of master, and merge it into master and development.
 ```
 git fetch --all --prune
@@ -264,18 +274,16 @@ git gup dev
 git mnf feature-[descriptor] dev
 git push
 ```
-Now we can delete the feature branch locally
+### Step 8 - Remove the hotfix branch
+#### Step 8a - Local
 ```
 git branch –d feature-[descriptor] #this command deletes the branch locally
 ```
-And if the branch has been pushed, delete it remotely
+#### Step 8b - Remote (if pushed to remote)
 ```
 git push origin :feature-[descriptor] #and this deletes it from the remote repo
 ```
-Finally, tag the new commit on master with the version
-```
-git tag [repo identifier][version].[minor].[fix] # eg, ee1.025.1
-```
+
 # Tips
 1. Configure Git to use the `rerere` command when resolving conflicts. This can prevent you from having to manually resolve the same conflict over and over again. Run `git config --global rerere.enabled true` to set this, or in your global .gitconfig like so:
 ```
