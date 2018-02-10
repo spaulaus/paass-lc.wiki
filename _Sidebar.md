@@ -18,7 +18,7 @@
     * [Booting](Troubleshooting-Pixie16msg)
     * [utkscan](Troubleshooting-Utkscan)
 * [[Developers]]
-    * [[Git Workflow]]
+    * [[Development Workflow]]
     * [[Style Guidelines]]
     * [[Unit Testing]]
 * [[How To]]
