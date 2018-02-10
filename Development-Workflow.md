@@ -91,73 +91,80 @@ The test branch the intermediate branch between development and master. Its purp
 
 ## Development branch
 The development branch is the most active permanent branch. Its purpose is to integrate and test compatibility of newly developed features before merging up into test. The development branch is advanced through merges of feature branches and, very rarely, hotfix branches. Direct commits should never be made to the development branch.
-Feature branches
-Feature branches are where all development should take place, and should be named after their corresponding JIRA issue number. Feature branches should typically be kept as local branches and should only be pushed to the remote repository when there is need to collaborate on with other developers on the feature. The process for developing and integrating a feature branch is as follows:
+
+## Feature branches
+Feature branches are where all development should take place, and should be named after their corresponding issue number. Feature branches should typically be kept as local branches and should only be pushed to the remote repository when there is need to collaborate on with other developers on the feature. The process for developing and integrating a feature branch is as follows:
+
+### Step 1 - Get the latest updates
 Ensure you are on the development branch and that it is up to date with the remote repository. 
+```
 git fetch --all --prune
 git checkout dev
 git rebase –p origin/dev
-
+```
 or
-
+```
 git gup dev
- 
-Create a new branch based on the development branch with a descriptive name that follows the outlined naming convention.
-
+```
+### Step 2 - Create your new feature branch
+Create a new branch based on the development branch with a descriptive name that follows the naming convention from above.
+```
 git checkout -b feature-[descriptor]
+```
 or
-
+```
 git cob feature-[descriptor]
- 
+```
+### Step 3 - Make updates and Commit
 Commit code to your feature branch as needed during development.
+```
 git checkout feature-[descriptor]
-
+<Make some awesome changes>
 git commit –a –m “your commit message”
- 
-OPTIONAL- Push branch to remote repo, if needed
-	git push -u origin feature-[descriptor]
- 
-The simplest way to keep a feature branch up to date is to keep it local and rebase it on top of the HEAD of the development branch daily. For a local feature branch, you only need to execute the commands in 5a.
-If you are collaborating with multiple developers on a feature branch and you have pushed it to the remote repository, the updating/rebasing process is slightly more complex. The feature branch owner should follow the commands on 5b, and collaborators should follow the commands on 5c.  It is important to follow these commands in order to keep the repository clean and readable.
+```
+#### Step 3a (optional) - Push to remote
+If you need to have someone review your work or make their own changes you can push to the remote repository. 
+```
+git push -u origin feature-[descriptor]
+```
 
+### Step 4 - Keep your feature branch up-to-date
+The simplest way to keep a feature branch up to date is to keep it local and rebase it on top of the HEAD of the development branch daily. For a local feature branch, you only need to execute the commands in 4a.
+
+If you are collaborating with multiple developers on a feature branch and you have pushed it to the remote repository, the updating/rebasing process is slightly more complex. The feature branch owner should follow the commands on 4b, and collaborators should follow the commands on 4c.  **It is important to follow these commands in order to keep the repository clean and readable.**
+
+#### Step 4a - Update Local Only Feature Branch
 If you have not pushed your feature branch to the remote repository, to integrate new work from development into your feature branch, fetch changes from the remote repository and rebase your feature branch on top of development.
-
+```
 fetch --all --prune
-
 git checkout dev
-
 git rebase -p origin/dev
-
 git checkout feature-[descriptor]
-
 git rebase -p dev
-
+```
 or
-
+```
 git gup feature-[descriptor] dev
-
+```
+#### Step 4b - Feature Owner - Remote Branch Update
 If you have pushed your feature branch to the remote repository and you are the feature branch owner, to integrate new work from development into the feature branch that has collaborators on the remote, fetch changes from the remote repository, rebase development on top of its respective remote, rebase the feature branch on top its respective remote, and finally rebase the feature branch onto development.  Only the owner of the feature branch should rebase it onto development.
-
+```
 git fetch --all --prune
-
 git checkout dev
-
 git rebase -p origin/dev
-
 git checkout feature-[descriptor]
-
 git rebase -p origin/feature-[descriptor]
-
 git rebase -p dev
-
+```
 or
-
+```
 git gup --update-both feature-[descriptor] dev
-
-IMPORTANT: If you have pushed your feature branch to the remote repository, you will have to force the push of the rebased feature branch to the remote. This is the only circumstance where you will use the “--force” flag when pushing a branch. Never force pushes to the development branch, or any of the other main branches.
-
+```
+**IMPORTANT:** If you have pushed your feature branch to the remote repository, you will have to force the push of the rebased feature branch to the remote. ***This is the only circumstance where you will use the “--force” flag when pushing a branch. Never force pushes to the development branch, or any of the other main branches.***
+```
 git push --force origin feature-[descriptor]
-
+```
+#### Step 4c - Feature Collaborator - Remote Branch Update
 For the collaborators of a feature branch that has been pushed to the remote repository, to integrate new work on the feature branch, fetch changes from the remote repository and rebase the feature branch on top of the remote.
 ```
 git fetch --all --prune
@@ -172,6 +179,7 @@ To push the new changes to the feature branch, use the following command:
 ```
 git push origin feature-[descriptor]
 ```
+### Step 5 - Update dev
 Once you are satisfied with the quality of the code for the new feature, you will need to update the development branch with the latest code changes, rebase your feature branch on top of the HEAD of development, merge it into development, and push to the remote repository. 
 ```
 git fetch --all --prune
@@ -189,6 +197,7 @@ git gup feature-[descriptor] dev
 git mnf feature-[descriptor] dev
 git push
 ```
+### Step 6 - Remove the feature branch
 Now we can delete the feature branch locally
 ```
 git branch –d feature-[descriptor] 
@@ -197,6 +206,7 @@ And if the branch has been pushed, delete it remotely
 ```
 git push origin :feature-[descriptor] 
 ```
+
 ## Hotfix branches
 NOTE: The release manager will need to be consulted when creating and merging hotfix branch. These branches should be used very sparingly. Hotfix branches are required when a production bug needs to be squashed before the next production release (ie, before the next time development is merged up into master). Assuming progress on the master branch halts while the hotfix is in progress, the process for creating, developing, merging, and deleting a hotfix branch is as follows:
 Switch to master branch and ensure it is up to date
