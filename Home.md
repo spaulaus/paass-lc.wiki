@@ -17,7 +17,7 @@ We will accomplish those goals by
 ## Development team:
 The lead Development Team has worked on the original software for a combined 12 years. 
 * [ksmith0](https://github.com/ksmith0) 
-* [spaulaus](https://github.com/spaulaus).
+* [spaulaus](https://github.com/spaulaus)
 
 ### Contributors
 This code is the work of many people, their names are (hopefully) documented in the codes they wrote.
