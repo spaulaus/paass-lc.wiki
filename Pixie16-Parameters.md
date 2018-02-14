@@ -24,6 +24,34 @@ This page discusses some of the essential Pixie Parameters as outlined below.
 # Channel Parameters
 This section describes the Pixie16 channel parameters including those related to the trigger (fast) and energy (slow) trapezoidal filters that do the initial processing of signals.
 ## CHANNEL_CSRA
+This parameter controls a number of items related to the acquisition for a given channel. It is a 32-bit integer where each bit controls some aspect of the channels acquisition. The given item is enabled if the bit is set to 1, otherwise the default is used.
+ 
+| Bit | Name        | Description |
+|  -: | :-          | :-          |
+|   0 | FTRIGSEL    | Use external fast trigger (default: Use FiPPI)  |
+|   1 | EXTTRIGSEL  | Use module GATE front panel signal as module validation signal (default: Use system FPGA) |
+|   2 | GOOD        | Set this channel as a good channel (defualt: bad channel) |
+|   3 | CHANTRIGSEL | Use channel GATE front panel signal as channel validation signal (default: Use system FPGA) |
+|   4 | SYNCDATAACQ | Block acquisition if trace or header DPM is full (default: no blocking) |
+|   5 | POLARITY    | Input signal has positive polarity (default: negative polarity) |
+|   6 | VETOENA     | Enable channel trigger veto (default: veto disabled) |
+|   7 | HISTOE      | Create a histogram of the energy in the on-board MCA (default: disabled) |
+|   8 | TRACEENA    | Enabled trace capture (default: disabled) |
+|   9 | QDCENA      | Enable QDC summing (default: disabled) |
+|  10 | CFDMODE     | Enable the CFD for real time, trace capture, and QDC capture (default: disabled) |
+|  11 | GLOBTRIG    | Require the module validation trigger to record the event (default: disabled) |
+|  12 | ESUMENA     | Enable raw energy sum and baseline recording (default:disabled) |
+|  13 | CHANTRIG    | Require the channel validation trigger to record the event (default: disabled) |
+|  14 | ENARELAY    | Connect input relay (default: disconnect) |
+|  15 | PILEUPCTRL  | Enable normal pileup rejection (default: disabled) |
+|  16 | INVERSEPILEUP | Enable inverse pileup rejection (default: disabled) |
+|  17 | ENAENERGYCUT  | Enable trace recording rejection for large pulse (default: disabled) |
+|  18 | GROUPTRIGSEL  | Use external group trigger from System FPGA (default: local FiPPI) |
+|  19 | CHANVETOSEL | Use front panel channel GATE signal for channel veto (default: channel validation signal) |
+|  20 | MODVETOSEL  | Use front panel module GATE signal for channel veto (default: module validation signal) |
+|  21 | EXTTSENA    | Enable recording of external timestamp in header (default:disabled) |
+| 22-31 | | Reserved for future use |
+
 ## Trigger Filter
 This trapezoidal filter is designed to trigger the system to perform further signal processing and possibly lead to data recording based on the triggering settings.
 ### TRIGGER_THRESHOLD
