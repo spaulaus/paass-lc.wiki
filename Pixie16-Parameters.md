@@ -1,19 +1,19 @@
 This page discusses some of the essential Pixie Parameters as outlined below.
 * Module Parameters
- * Module Control `MODULE_CSRB`
- * [Trigger Control](#trigconfigx) `TrigConfigX`
- * Trigger Filter Decimation `FAST_FILTER_RANGE`
- * Energy Filter Decimation `SLOW_FILTER_RANGE`
+  * Module Control `MODULE_CSRB`
+  * [Trigger Control](#trigconfigx) `TrigConfigX`
+  * Trigger Filter Decimation `FAST_FILTER_RANGE`
+  * Energy Filter Decimation `SLOW_FILTER_RANGE`
 * Channel Parameters
- * [Channel Control](#channel_csra) `CHANNEL_CSRA`
- * [Trigger Risetime](#trigger_risetime) `TRIGGER_RISETIME`
- * [Trigger Flattop](#trigger_flattop) `TRIGGER_FLATTOP`
- * [Trigger Threshold](#trigger_threshold) `TRIGGER_THRESHOLD`
- * [Energy Risetime](#energy_risetime) `ENERGY_RISETIME`
- * [Energy Flattop](#energy_flattop) `ENERGY_FLATTOP`
- * [Tau](#tau) `TAU`
- * Trace Length `TRACE_LENGTH`
- * Trace Delay `TRACE_DELAY`
+  * [Channel Control](#channel_csra) `CHANNEL_CSRA`
+  * [Trigger Risetime](#trigger_risetime) `TRIGGER_RISETIME`
+  * [Trigger Flattop](#trigger_flattop) `TRIGGER_FLATTOP`
+  * [Trigger Threshold](#trigger_threshold) `TRIGGER_THRESHOLD`
+  * [Energy Risetime](#energy_risetime) `ENERGY_RISETIME`
+  * [Energy Flattop](#energy_flattop) `ENERGY_FLATTOP`
+  * [Tau](#tau) `TAU`
+  * Trace Length `TRACE_LENGTH`
+  * Trace Delay `TRACE_DELAY`
 * Channel Timing Parameters
 
 
