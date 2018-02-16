@@ -1,4 +1,3 @@
-#Introduction
 This page will outline information that is obtained with the 
 `VANDLE_Pixie16_System_SetupGuide_1.3.pdf`. This document was produced at 
 XIA, LLC. by Hui Tan. All of the figures on this page come from the 
@@ -7,7 +6,7 @@ firmware released on 02/02/2016.
 
 **Nearly all credit for information on this page should go to Hui.** 
 
-#Firmware Files
+# Firmware Files
 This firmware is **only** compatible with the 12-bit 250 MS/s modules. 
 * **System FPGA File :** syspixie16_revfvandle_adc250mhz_r34301.bin
 * **Signal Processing FPGA File :** fippixie16_revfvandle_12b250m_r34302.bin
@@ -16,12 +15,12 @@ This firmware is **only** compatible with the 12-bit 250 MS/s modules.
   *  Pixie16DSP_revfvandle_12b250m_r34300.var
   *  Pixie16DSP_revfvandle_12b250m_r34300.lst
 
-#Terminology
+# Terminology
 * System Director Module - The module 0 in Crate 1, Slot 2.
 * TrigConfigX - DSP parameters that control the specific setup of the 
 triggering logic. 
 
-#Detector Connection Restrictions
+# Detector Connection Restrictions
 1. Always connect VANDLE modules to consecutive Pixie-16 channels, e.g. 0/1, 
 2/3, etc
 2. Always connect beta/valid/neutron detectors to the System Director Module
@@ -31,7 +30,7 @@ should be connected to consecutive Pixie-16 channels, e.g. 0/1, 2/3, etc.
 ![Allowed-Types-In-Modules](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/dettype-by-module.png)
 **Note:** Valid detector types are only allowed in Module 0.
 
-#Logic Signal Generation
+# Logic Signal Generation
 Each module first makes its local VANDLE pairwise coincidence triggers (maximum 
 8 pairwise coincidence triggers if all of its 16 channels are connected to 
 VANDLE detectors). It then makes an OR of all of those local VANDLE pairwise 
@@ -70,26 +69,26 @@ modules. However, for bits [28:16] of TrigConfig[3] we must set only one bit
 to 1 while keeping all other bits at 0 for modules in either a single crate 
 system or multi-crate system.
 
-##Signal Generation on the FPGA
+## Signal Generation on the FPGA
 The parameters described here are described in more detail in the 
 [Timing Adjustment](#timing-adjustment) section.
 
 ![Signal generation on the FPGA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/RevF-250m_FiPPI_SignalFlow_with_parameters_annotation.jpg)
 
-##Logic Diagrams
+## Logic Diagrams
 It should be noted that for each of the configurations listed below one can 
 omit the Single Channel Fast Trigger if none are present in the system. In 
 these cases, this part of the logic diagram can be removed and only VANDLE 
 contributes to the VANDLE_PWA_OR.
 
-###Type A
+### Type A
 This type is an OR of beta detectors that are in coincidence with a VANDLE 
 module OR a single ended neutron detector (e.g. 6Li Glass). This triggering 
 mode was used at the ORNL 2016 VANDLE experiment. 
 
 ![LogicTypeA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigger-type-a.png)
 
-###Type B
+### Type B
 This trigger type uses an OR of single ended betas in coincidence with an OR of 
 Valid triggers that are in coincidence an OR of VANDLE modules and an OR of 
 neutron detector triggers. This setup was used for the VANDLE-MONA-LISA 
@@ -97,7 +96,7 @@ experiment e11027 at the NSCL.
 
 ![LogicTypeB](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigger-type-b.png)
 
-#Trigger Configurations
+# Trigger Configurations
 Gamma-ray detectors do not contribute to the global validation trigger. To 
 tell the system what type of detector is connected to the module you will 
 need to set the appropriate bits of TrigConfig1, TrigConfig2 and TrigConfig3.
@@ -107,19 +106,19 @@ Other bits of these parameters are used to control the output of VANDLE and
 Beta triggers to the backplane, select test signal output, or choose beta 
 validation trigger source. 
 
-##Designating Detector Types
+## Designating Detector Types
 The following chart demonstrates how to set the bits of TrigConfig1,2,3 
 appropriately for the desired detector type. Remember that the remaining bits
  of these configurations are either reserved, or used for other purposes.
 
 ![Detector type by trigger configuration](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/dettype-by-trigcfg.png)
 
-##TrigConfig1
+## TrigConfig1
 **Note: Do not modify bits [31:16] of TrigConfig1!**
 
 ![Trig Config 1](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg1.png)
 
-##TrigConfig2
+## TrigConfig2
 These 4 bits specify a channel number, 0 to 15. This channel's fast trigger 
 will then be used as the group trigger to trigger all 16 channels of the same
 module at the same time, i.e. the group trigger replaces the local fast 
@@ -129,7 +128,7 @@ fast trigger or not.
 
 ![Trig Config 2](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg2.png)
 
-##TrigConfig3
+## TrigConfig3
 The bits [30:29] of TrigConfig3 control the trigger logic. For example, to 
 enable Type B logic you should set bit 29 to 1 and bit 30 to 0. It should be 
 noted that options 00 and 11 are identical, and 00 is suggested for 
@@ -140,14 +139,14 @@ Bit 31 controls what signals can be read out of the front panel of the module
 
 ![Trig Config 3](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg3.png)
 
-###Backplane Distribution
+### Backplane Distribution
 For a given module bits [28:16] of TrigConfig[3] set **one and only one** bit 
 to 1 while keeping all other bits at 0. Please see the following table as an 
 example.
 
 ![Backplane Distribution](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/trigcfg3-backplane.png)
 
-#Setup of Channel CSRA
+# Setup of Channel CSRA
 To require any Pixie-16 channel be gated with a pairwise coincidence trigger
 (either VANDLE detectors or beta detectors), set bit 13 of DSP parameter 
 ChanCSRA to 1 (i.e. require channel trigger for validation). To require any 
@@ -165,7 +164,7 @@ set to 0 for all modules.**
 
 ![CHANNEL_CSRA](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csra.png)
 
-##Recording External Timestamps
+## Recording External Timestamps
 To enable recording of external clock timestamps in a channel’s event 
 header, set bit 21 of ChanCSRA to 1 in such a channel. This is required for 
 the MoNA experiments where an external ~20 MHz clock signal is input to the 
@@ -174,19 +173,19 @@ ChanCSRA of Channel #0 of the System Director Module to 1 while keeping all
 other channels’ bit 21 of ChanCSRA to 0. Thus only Channel #0 of System 
 Director Module will record the external clock timestamps in its event header.
 
-#Setup System Director and Crate Master Modules
-##Single Crate System
+# Setup System Director and Crate Master Modules
+## Single Crate System
 ![CSRB 1 Crate](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csrb-1crate.png)
 
-##Two-Crate System
+## Two-Crate System
 ![CSRB 2 Crate](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csrb-2crate.png)
 
-##Module CSRB
+## Module CSRB
 **NOTE: Module CSRA is not currently used and should be set to 0 for all 
 modules.**
 ![CSRB](https://github.com/pixie16/paass/wiki/pics/vandle-setup/1.3/csrb.png)
 
-#Timing Adjustment
+# Timing Adjustment
 The following parameters can be adjusted by the user for achieving different 
 timing characteristics.
 ## Fast trigger stretch length
