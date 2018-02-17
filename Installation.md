@@ -8,7 +8,7 @@ The installation is broken down into the following sections
 * [Third Party Package Configuration](#third-party-package-configuration)
 * [Required Packages](#required-packages)
 * [Highly Recommended Packages](#highly-recommended-packages)
-* [PLX API](#plx-api)
+* [PLX SDK](#plx-sdk)
 * [Load / Unload the PLX Driver](#load--unload-the-plx-driver)
 * [Startup Service](#startup-service)
 * [XIA Pixie16 API](#xia-pixie16-api)
