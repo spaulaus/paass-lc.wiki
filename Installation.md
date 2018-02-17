@@ -131,7 +131,7 @@ echo "PLX_SDK_DIR=/opt/plx/current/PlxSdk" >> ~/.bashrc
 ```
 
 ***
-# XIA Pixi16 API
+# XIA Pixie16 API
 The XIA Pixie16 API software and firmware typically comes packaged in a gzipped tarball (extension tgz) name with the 
 following format: `YYYY-MM-DD-BBbMMMm-*.tgz`. Where YYYY is the year, MM is the month and DD is the date of release. 
 The BB and MMM signify the intended module's ADC resolution in bits and the frequency respectively. Finally, the wild 
