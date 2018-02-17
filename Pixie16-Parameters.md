@@ -69,8 +69,6 @@ This is a channel parameter and sets the flattop or gap of the trapezoidal filte
 ### TAU
 This parameter is the most critical for the energy computation. It compensates for the previous decaying pulse. It should be set roughly to the decay constant of the attached sginals.
 
-# Timing
-
 # Typical Parameters
 | Pixie Parameter Name | VANDLE | Plastic Scint | Ge (Clover) | SiPm (Fast) | TAC   | Logic | CsI   | LaBr3 | BaF2  |  Si   |
 |----------------------|--------|---------------|-------------|-------------|-------|-------|-------|-------|-------|-------|
