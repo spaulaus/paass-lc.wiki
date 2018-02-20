@@ -92,7 +92,7 @@ cd Driver
 ```
 
 ## Load / Unload the PLX Driver
-### Startup Service (recommended)
+### Startup Service
 **Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to 
 guarantee proper communication.
 
