@@ -1,16 +1,14 @@
+# Introduction
 The following page provides information about how to install PAASS on a new system. This guide will cover installation 
-of the PLX SDK, XIA Pixie API, and the PAASS software itself. The system has been tested with CentOS 7 as the 
-recommended operating system. Both the PLX SDK (PLX) and the XIA Pixie API (XIA) can be obtained directly from 
-[XIA's webpage](https://support.xia.com/default.asp?W372). If issues are encountered that are not explained here see 
-[Installation Troubleshooting](Troubleshooting-Installation).
+of the PLX and XIA APIs and PAASS. If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
 
-The installation is broken down into the following sections
+# Table of Contents
 * [Third Party Package Configuration](#third-party-package-configuration)
-* [Required Packages](#required-packages)
-* [Highly Recommended Packages](#highly-recommended-packages)
+    * [Required Packages](#required-packages)
+    * [Highly Recommended Packages](#highly-recommended-packages)
 * [PLX SDK](#plx-sdk)
-* [Load / Unload the PLX Driver](#load--unload-the-plx-driver)
-* [Startup Service](#startup-service)
+    * [Load / Unload the PLX Driver](#load--unload-the-plx-driver)
+    * [Startup Service](#startup-service)
 * [XIA Pixie16 API](#xia-pixie-16-api)
 * [PAASS](#paass)
 
