@@ -12,6 +12,7 @@ of the PLX and XIA APIs and PAASS. If issues are encountered that are not explai
 * [XIA Pixie16 API](#xia-pixie-16-api)
 * [PAASS](#paass)
 
+# Before we start
 The following commands expect to be in the super user environment. Start by typing the following command to log in as 
 the root user.
 ```
