@@ -30,12 +30,12 @@ installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We ha
 
 ## Required Packages
 Some standard packages that are not installed by default but that are required include the following:
-* [gcc](Third-Party-Packages#gnu-compiler-collection-gcc)
-* [gcc-c++](Third-Party-Packages#gnu-compiler-collection-gcc-c)
-* [kernel-devel](Third-Party-Packages#kernel-development-package-kernel-devel)
-* [git](Third-Party-Packages#git-version control-git)
-* [cmake](Third-Party-Packages#cmake-cmake)
-* [ncurses-devel](Third-Party-Packages#new-curses-ncurses-devel)
+* [gcc](https://gcc.gnu.org/)
+* [gcc-c++](https://gcc.gnu.org/)
+* kernel-devel
+* [git](https://git-scm.com/)
+* [cmake](https://cmake.org/)
+* [ncurses-devel](https://www.gnu.org/software/ncurses/ncurses.html)
 
 You can install all of the required packages at once with the following command:
 ```
@@ -60,42 +60,39 @@ dependencies.
 ***
 # PLX SDK
 The Pixie16 system makes use of PLX 9054 chips for communication. A driver and SDK need to be built and installed for 
-PAASS implementation. The current version of the PLX SDK as of this writing is 7.1.1.
+PAASS implementation. We recommend PLX version 7.1.0. 
 
-First we need to install the PlxSdk assuming that the `PLX_SDK_Linux_v7_11_final_2014-03-04.zip` has been provided.
-```
-mkdir -p /opt/plx/7.1.1
-ln -s 7.1.1 /opt/plx/current
-cd /opt/plx/7.1.1
-unzip PLX_SDK_Linux_v7_11_final_2014-03-04.zip
-tar xf PlxSdk.tar
-```
-
-We then need to compile and build the sdk.
+## Build the API
+### Step 1 - Setup your environment
 ```bash
-cd PlxSdk
+mkdir -p /opt/plx
+cd /opt/plx/
+git clone https://github.com/spaulaus/plx-api.git
+ln -s plx-api current
+```
+### Step 2 - Compile the API Library
+We then need to compile the API.
+```bash
+cd plx-api
 export PLX_SDK_DIR=$PWD
 make all
 ```
+### Step 3 - Add the PLX_SDK_DIR to your environment
+This step should **NOT** be done as super user, but as the user that you will be taking data with. 
+```bash
+echo "export PLX_SDK_DIR=/opt/plx/current/PlxSdk" >> ${HOME}/.bashrc
+```
 
-## PLX API Library Symbolic Link
-A symbolic link to the library will need to be created using the following command.
-```
-ln -s PlxApi.a PlxApi/Library/libPlxApi.a
-```
-
-## PLX 9054 Chip Set Driver
-We need a specific driver for the PLX 9054 chip set. We can now build the driver with the following commands.
-```
+## Build the Driver
+### Step 1 - Build
+Pixie-16 uses the PLX 9054 Chip Set. 
+```bash
 cd Driver
 ./builddriver 9054
 ```
 
 ## Load / Unload the PLX Driver
 ### Startup Service (recommended)
-Most modern distributions use systemd to control their services. Systemd replaces the old init.d system. We will only
-provide instructions on installing the boot scripts for systemd.
-
 **Note:** Be aware that the crate needs to be connected to the computer and powered on prior to booting the computer to 
 guarantee proper communication.
 
@@ -103,40 +100,36 @@ guarantee proper communication.
 ```bash
 cd /etc/systemd/system
 wget https://raw.githubusercontent.com/spaulaus/paass-laughing-conqueror/master/Share/plx/systemd/plx.service
-echo -e '#!/bin/bash' | cat - /opt/plx/current/Bin/Plx_load > /tmp/out && mv /tmp/out /opt/plx/current/PlxSdk/Bin/Plx_load
-echo -e '#!/bin/bash' | cat - /opt/plx/current/Bin/Plx_unload > /tmp/out && mv /tmp/out /opt/plx/current/PlxSdk/Bin/Plx_unload
 systemctl enable plx
 systemctl start plx
 ```
 
-**Note:** We need to add a [hashpling](https://en.wikipedia.org/wiki/Shebang_(Unix)) to the top of `Plx_load/unload`.
-The hashpling tells systemd that we want to run the scripts using bash. Without the hashplings plx.service will fail 
-to load.  
+**Note:** If you did not use [spaulaus/xia-api](https://github.com/spaulaus/plx-api.git) then you need to add a [hashpling](https://en.wikipedia.org/wiki/Shebang_(Unix)) to the top of `Plx_load/unload`. The hashpling tells systemd that we want to run the scripts using bash. Without the hashplings plx.service will fail to load. The hashpling for these files will be `#!/bin/bash`. 
 
-### Manually
-The following section describes how to load or unload the PLX driver. This does not need to be done during installation,
-but is required prior to attempting to communicate with a Pixie16 system. Instead of performing the following procedure
-we suggest you setup a [startup service](#startup-service) that loads the driver when the computer boots.
-
-`Plx_load` or `Plx_unload` are bash scripts that provide the ability to load or unload the drivers. The `PLX_SDK_DIR` 
-environment variable must be set before these scripts are run. We can use the following command to set the variable for 
-one time use and run the command.
-```
-PLX_SDK_DIR=/opt/plx/current/PlxSdk /opt/plx/current/PlxSdk/Bin/Plx_load 9054
-```
-
-To set the variable permanently, you can add the following line to your bashrc: 
+### Manually Load the driver
+We recommend loading the driver automatically at boot. See [startup service](#startup-service) for details. The command to run is 
 ```bash
-echo "PLX_SDK_DIR=/opt/plx/current/PlxSdk" >> ~/.bashrc
+/opt/plx/current/PlxSdk/Bin/Plx_load 9054
 ```
-
 ***
-# XIA Pixie16 API
-The XIA Pixie16 API software and firmware typically comes packaged in a gzipped tarball (extension tgz) name with the 
-following format: `YYYY-MM-DD-BBbMMMm-*.tgz`. Where YYYY is the year, MM is the month and DD is the date of release. 
-The BB and MMM signify the intended module's ADC resolution in bits and the frequency respectively. Finally, the wild 
-card * is a description of the feature set in that firmware version, for example vandle or general. Once this file has 
-been obtained the following set of commands will extract the files to the typical destination of `/opt/xia`.
+# XIA Pixie-16 API
+The XIA distributes the Pixie16 API software [here](https://support.xia.com/default.asp?W372). We maintain our own distribution of the software at [spaulaus/xia-api](https://github.com/spaulaus/xia-api). Our distribution is based on the official XIA release. We updated the package to use CMake as a build platform instead of make.
+
+## Step 1 - Obtain the source code
+```
+cd ${HOME}
+git clone https://github.com/spaulaus/xia-api.git
+cd xia-api
+mkdir build
+cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/
+make install -j4
+```
+## Step 2 - Install your firmware
+The firmware typically comes packaged in a gzipped tarball (extension tgz) name with the following format: `YYYY-MM-DD-BBbMMMm-*.tgz`. Where YYYY is the year, MM is the month and DD is the date of release. The BB and MMM signify the intended module's ADC resolution in bits and the frequency respectively. Finally, the wild card * is a description of the feature set in that firmware version, for example vandle or general. Once this file has been obtained the following set of commands will extract the files to the typical destination of `/opt/xia`.
+
+We will use the most recent version of the firmware as an example.
+
+**WORK IN PROGRESS WILL BE UPDATED ON 02/20/2018**
 ```
 mkdir /opt/xia
 cd /opt/xia
