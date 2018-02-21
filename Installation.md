@@ -151,58 +151,41 @@ mkdir /root/paass-lc/build
 cd /root/paass-lc/build
 ```
 
-## Step 3 - Build the Software using CMake
-PAASS-LC has many [CMake options](Cmake-Flags). There are two choices 
-for cmake interface either the standard command line `cmake` or the 
-[optional curses cmake gui](#cmake-curses-interface-ccmake) `ccmake`. We recommend the optional `ccmake` package as it 
-reduces the chance of making mistakes. Choose the appropriate section below to compile PAASS-LC with [cmake](#cmake) or 
-[ccmake](#ccmake).
+## Step 3 - Building using CMake
+Users can choose between two CMake interfaces: command line `cmake` or [gui](#cmake-curses-interface-ccmake) `ccmake`. We recommend `ccmake`. Choose the appropriate section below to build PAASS-LC with [cmake](#cmake) or [ccmake](#ccmake).
+
+### ccmake (recommended)
+`ccmake` is a cmake GUI front end that displays options, their values, and descriptions. Invoke it using
+```bash
+ccmake ../ -DCMAKE_INSTALL_PREFIX=/opt/paass-lc
+```
+The command `-DCMAKE_INSTALL_PREFIX=/opt/paass-lc` automatically sets the installation path. 
 
 ### cmake
-CMake requires that all options be prepends with `-D` then appended with a `=` followed by the value of the option. For 
-example the typical install location would read `-DCMAKE_INSTALL_PREFIX=/opt/paass-lc`. For a full list of these options 
-see the [Cmake Flags page](Cmake-Flags). For a standard compilation one would type the following in the `build` 
-directory.
+CMake requires all options be prepended with `-D` and appended with `=<value>`. For example, to set the installation directory use `-DCMAKE_INSTALL_PREFIX=/opt/paass-lc`. A full list of options is [here](Cmake-Flags). To build without any additional options use 
 ```bash
-cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass-lc
+cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/paass-lc
 ```
 
-### ccmake
-Alternatively, one can use `ccmake` as a GUI front end which indicates the chosen values for all options and provides 
-description about those options. This is an optional package as described [above](#cmake-curses-interface-ccmake). Using
- CCMake we can simply invoke it with `ccmake ..` from the `build` directory, but we prefer the following command which 
- sets the install prefix.
-```bash
-ccmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass-lc
-```
+**Note:** If issues are encountered see [Installation Troubleshooting](Troubleshooting-Installation).
 
-If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
-
-## Compiling PAASS-LC
-After CMake has completed generating the make file used for compilation we simply need to compile the package using the 
-command `make`. To speed things up we can specify to use multiple threads for compilation with the optional argument 
-`-j [numberOfThreads]`. We indicate that we would like to install the package to the specified install prefix by adding 
-the option `install`.
+## Step 4 - Compiling
+CMake generates the project's Makefile. You can simply compile and install the program using the `make` command. 
 ```bash
 make install
 ```
+You can speed the compilation up by using multiple threads: `-j [numberOfThreads]`. 
 
-## Autoconfigure PAASS-LC
-The CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated 
-programs. These files are installed to `${CMAKE_INSTALL_PREFIX}/share/config` and can be created by typing the following
- in the `paass-lc/build` directory.
+## Step 5 - Auto-configure the Acquisition
+During the build CMake finds the XIA API, firmware, and PLX API. It uses this information to construct a Pixie-16 configuration file called `pixie.cfg`. The configuration files are generated using 
 ```bash
 make config
 ```
+These files are installed to `${CMAKE_INSTALL_PREFIX}/share/config`. 
 
-## Adding PAASS-LC to the Environment
-Finally, after configuration and installation is complete PAASS-LC needs to be added to the path. Traditionally this has 
-been done by modifying your environment via a `.bash_profile` for example. We suggest instead you make use of 
-[environment-modules](#environment-modules-environment-modules). Be sure to log out and log back in after installation 
-of environment-modules.
-
-After compilation is completed a module file has been created in `/opt/paass-lc/share/modulesfiles/pixieSuite` and we need 
-to create a symbolic link to the module search path.
+## Step 6 - Add PAASS-LC to the Environment
+### Environment Modules (recommended) 
+After compilation the modulefile is in `/opt/paass-lc/share/modulesfiles/pixieSuite`. We need to create a symbolic link to the module search path.
 ```bash
 ln -s /opt/paass-lc/share/modulefiles/pixieSuite ${MODULESHOME}/modulefiles
 ```
