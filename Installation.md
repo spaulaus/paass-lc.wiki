@@ -15,7 +15,7 @@ of the PLX and XIA APIs and PAASS. If issues are encountered that are not explai
 # Before we start
 The following commands expect to be in the super user environment. Start by typing the following command to log in as 
 the root user.
-```
+```bash
 su
 ```
 
@@ -37,7 +37,7 @@ Some standard packages that are not installed by default but that are required i
 * [ncurses-devel](https://www.gnu.org/software/ncurses/ncurses.html)
 
 You can install all of the required packages at once with the following command:
-```
+```bash
 yum install gcc gcc-c++ kernel-devel git cmake ncurses-devel
 ```
 
@@ -49,7 +49,7 @@ difficulty or provide enhanced features.
 * [environment-modules](Third-Party-Packages#environment-modules-environment-modules)
 
 You can install all of the required packages at once with the following command:
-```
+```bash
 yum install git ccmake root root-physics root-multiproc environment-modules
 ```
 
@@ -115,7 +115,7 @@ We recommend loading the driver automatically at boot. See [startup service](#st
 The XIA distributes the Pixie16 API software [here](https://support.xia.com/default.asp?W372). We maintain our own distribution of the software at [spaulaus/xia-api](https://github.com/spaulaus/xia-api). Our distribution is based on the official XIA release. We updated the package to use CMake as a build platform instead of make.
 
 ## Step 1 - Obtain the source code
-```
+```bash
 cd ${HOME}
 git clone https://github.com/spaulaus/xia-api.git
 cd xia-api
@@ -124,42 +124,35 @@ cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/
 make install -j4
 ```
 ## Step 2 - Install your firmware
-The firmware typically comes packaged in a gzipped tarball (extension tgz) name with the following format: `YYYY-MM-DD-BBbMMMm-*.tgz`. Where YYYY is the year, MM is the month and DD is the date of release. The BB and MMM signify the intended module's ADC resolution in bits and the frequency respectively. Finally, the wild card * is a description of the feature set in that firmware version, for example vandle or general. Once this file has been obtained the following set of commands will extract the files to the typical destination of `/opt/xia`.
+The firmware is packaged in a gzipped tarball (extension tgz). The name has the following format: `YYYY-MM-DD-BBbMMMm-*.tgz`. YYYY is the year, MM is the month, and DD is the date of release. BB and MMM signify the module's bit resolution and frequency respectively. Finally, the wild card (*) is a description of the feature set in that firmware version, for example vandle or general. For example, `2016-04-11-14b250m-general.tgz`.
 
-We will use the most recent version of the firmware as an example.
-
-**WORK IN PROGRESS WILL BE UPDATED ON 02/20/2018**
-```
-mkdir /opt/xia
-cd /opt/xia
+```bash
+cd /opt/xia/firmwares
+cp <path to firmware tarball>/*-*-*-*b*m-*.tgz .
 tar xzf *-*-*-*b*m-*.tgz
-ln -s *-*-*-*b*m-* current
+cd *-*-*-*b*m-* 
+rm -rf software test
 ```
-
-The software can now be built using the following:
-```
-cd current/software
-make
-```
+We remove the software and test directories. These are part of the Pixie-16 API that we installed earlier. 
 
 ***
 # PAASS
-Finally, we can construct the PAASS package. We typically make a clone of this git-repository and store it in 
-`/root/paass`. This location ensures that standard users will not have access to the source and therefore cannot 
-make any changes during an experiment.
+## Step 1 - Clone the repository
+Clone the repository and store it in `/root/paass`. 
+```bash
+git clone https://github.com/spaulaus/paass-laughing-conqueror /root/paass-lc
 ```
-git clone https://github.com/pixie16/paass /root/paass
-```
+We use this location during experiments to limit access to the source code. If you are not running an experiment, clone into anywhere you like. 
 
-## Build Environment
+## Step 2 - Create a Build Directory
 We first need to make a build directory to keep the build files separate from the source code.
-```
+```bash
 mkdir /root/paass/build
 cd /root/paass/build
 ```
 
-## PAASS CMake
-PAASS Can be configured in a number of different ways using various [CMake options](Cmake-Flags). There are two choices 
+## Step 3 - Build the Software using CMake
+PAASS-LC has many [CMake options](Cmake-Flags). There are two choices 
 for cmake interface either the standard command line `cmake` or the 
 [optional curses cmake gui](#cmake-curses-interface-ccmake) `ccmake`. We recommend the optional `ccmake` package as it 
 reduces the chance of making mistakes. Choose the appropriate section below to compile PAASS with [cmake](#cmake) or 
@@ -170,7 +163,7 @@ CMake requires that all options be prepends with `-D` then appended with a `=` f
 example the typical install location would read `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options 
 see the [Cmake Flags page](Cmake-Flags). For a standard compilation one would type the following in the `build` 
 directory.
-```
+```bash
 cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
 ```
 
@@ -179,7 +172,7 @@ Alternatively, one can use `ccmake` as a GUI front end which indicates the chose
 description about those options. This is an optional package as described [above](#cmake-curses-interface-ccmake). Using
  CCMake we can simply invoke it with `ccmake ..` from the `build` directory, but we prefer the following command which 
  sets the install prefix.
-```
+```bash
 ccmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
 ```
 
@@ -190,7 +183,7 @@ After CMake has completed generating the make file used for compilation we simpl
 command `make`. To speed things up we can specify to use multiple threads for compilation with the optional argument 
 `-j [numberOfThreads]`. We indicate that we would like to install the package to the specified install prefix by adding 
 the option `install`.
-```
+```bash
 make install
 ```
 
@@ -198,7 +191,7 @@ make install
 The CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated 
 programs. These files are installed to `${CMAKE_INSTALL_PREFIX}/share/config` and can be created by typing the following
  in the `paass/build` directory.
-```
+```bash
 make config
 ```
 
@@ -210,15 +203,15 @@ of environment-modules.
 
 After compilation is completed a module file has been created in `/opt/paass/share/modulesfiles/pixieSuite` and we need 
 to create a symbolic link to the module search path.
-```
+```bash
 ln -s /opt/paass/share/modulefiles/pixieSuite ${MODULESHOME}/modulefiles
 ```
 We can then use the following command to source the PAASS environment
-```
+```bash
 module load pixieSuite
 ```
 To install the module at load time add the previous line to your `.bash_profile` file or if already using modules simply
 use:
-```
+```bash
 module initadd pixieSuite
 ```
