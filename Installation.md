@@ -124,14 +124,14 @@ cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/
 make install -j4
 ```
 After completing step 1, `/opt/xia` should have the following structure:
-- **/opt**
-  - **xia**
+- **/opt/**
+  - **xia/**
     - **api/** - API Libraries
     - **include/** - API includes
-    - **share**
+    - **share/**
       - **pxisys/** - pxisys*.ini files
       - **slotdef** - The module slot definition file
-    - **firmwares**
+    - **firmwares/**
       - README.md
 
 ## Step 2 - Install your firmware
