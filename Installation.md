@@ -123,6 +123,17 @@ mkdir build
 cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/
 make install -j4
 ```
+After completing step 1, `/opt/xia` should have the following structure:
+- **/opt**
+  - **xia**
+    - **api/** - API Libraries
+    - **include/** - API includes
+    - **share**
+      - **pxisys/** - pxisys*.ini files
+      - **slotdef** - The module slot definition file
+    - **firmwares**
+      - README.md
+
 ## Step 2 - Install your firmware
 The firmware is packaged in a gzipped tarball (extension tgz). The name has the following format: `YYYY-MM-DD-BBbMMMm-*.tgz`. YYYY is the year, MM is the month, and DD is the date of release. BB and MMM signify the module's bit resolution and frequency respectively. Finally, the wild card (*) is a description of the feature set in that firmware version, for example vandle or general. For example, `2016-04-11-14b250m-general.tgz`.
 
@@ -133,7 +144,7 @@ tar xzf *-*-*-*b*m-*.tgz
 cd *-*-*-*b*m-* 
 rm -rf software test
 ```
-We remove the software and test directories. These are part of the Pixie-16 API that we installed earlier. 
+We remove the software and test directories. These are redundant API files. 
 
 ***
 # PAASS-LC
