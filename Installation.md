@@ -198,3 +198,11 @@ use:
 ```bash
 module initadd pixieSuite
 ```
+### .bashrc
+We do not recommend this method. Add the following lines to your `.bashrc` or `.bash_profile`
+```bash 
+PATH=/opt/paass-lc/bin:${PATH}
+LD_LIBRARY_PATH=/opt/paass-lc/lib:${LD_LIBRARY_PATH}
+CPLUS_INCLUDE_PATH=/opt/paass-lc/include:${CPLUS_INCLUDE_PATH}
+LIBRARY_PATH=/opt/paass-lc/lib:${LIBRARY_PATH}
+```
