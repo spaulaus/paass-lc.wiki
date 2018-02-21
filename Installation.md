@@ -1,6 +1,6 @@
 # Introduction
-The following page provides information about how to install PAASS on a new system. This guide will cover installation 
-of the PLX and XIA APIs and PAASS. If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
+The following page provides information about how to install PAASS-LC on a new system. This guide will cover installation 
+of the PLX and XIA APIs and PAASS-LC. If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
 
 # Table of Contents
 * [Third Party Package Configuration](#third-party-package-configuration)
@@ -10,7 +10,7 @@ of the PLX and XIA APIs and PAASS. If issues are encountered that are not explai
     * [Load / Unload the PLX Driver](#load--unload-the-plx-driver)
     * [Startup Service](#startup-service)
 * [XIA Pixie16 API](#xia-pixie-16-api)
-* [PAASS](#paass)
+* [PAASS-LC](#paass-lc)
 
 # Before we start
 The following commands expect to be in the super user environment. Start by typing the following command to log in as 
@@ -21,7 +21,7 @@ su
 
 ***
 # Third-Party Package Configuration
-PAASS has depends on a number of third party packages. For the standard packages available in most package manager the 
+PAASS-LC has depends on a number of third party packages. For the standard packages available in most package manager the 
 details are outlined below. The [PLX](#plx-api) and [XIA Pixe16](#xia-pixie16-api) APIs, will be discussed later. For 
 more details about the specific packages read about [third party packages](Third-Party-Packages). These packages can be 
 installed with any of the package managers (`apt-get`, `yum`, `dnf`, ...). We have used `yum` in the example below as it
@@ -42,7 +42,7 @@ yum install gcc gcc-c++ kernel-devel git cmake ncurses-devel
 ```
 
 ## Highly Recommended Packages
-These are packages that are not explicitly necessary to build and run PAASS, but provided a significant reduction in 
+These are packages that are not explicitly necessary to build and run PAASS-LC, but provided a significant reduction in 
 difficulty or provide enhanced features.
 * [ccmake](Third-Party-Packages#cmake-curses-interface-ccmake)
 * [root](Third-Party-Packages#cern-root)
@@ -59,7 +59,7 @@ dependencies.
 ***
 # PLX SDK
 The Pixie16 system makes use of PLX 9054 chips for communication. A driver and SDK need to be built and installed for 
-PAASS implementation. We recommend PLX version 7.1.0. 
+PAASS-LC implementation. We recommend PLX version 7.1.0. 
 
 ## Build the API
 ### Step 1 - Setup your environment
@@ -136,9 +136,9 @@ rm -rf software test
 We remove the software and test directories. These are part of the Pixie-16 API that we installed earlier. 
 
 ***
-# PAASS
+# PAASS-LC
 ## Step 1 - Clone the repository
-Clone the repository and store it in `/root/paass`. 
+Clone the repository and store it in `/root/paass-lc`. 
 ```bash
 git clone https://github.com/spaulaus/paass-laughing-conqueror /root/paass-lc
 ```
@@ -147,24 +147,24 @@ We use this location during experiments to limit access to the source code. If y
 ## Step 2 - Create a Build Directory
 We first need to make a build directory to keep the build files separate from the source code.
 ```bash
-mkdir /root/paass/build
-cd /root/paass/build
+mkdir /root/paass-lc/build
+cd /root/paass-lc/build
 ```
 
 ## Step 3 - Build the Software using CMake
 PAASS-LC has many [CMake options](Cmake-Flags). There are two choices 
 for cmake interface either the standard command line `cmake` or the 
 [optional curses cmake gui](#cmake-curses-interface-ccmake) `ccmake`. We recommend the optional `ccmake` package as it 
-reduces the chance of making mistakes. Choose the appropriate section below to compile PAASS with [cmake](#cmake) or 
+reduces the chance of making mistakes. Choose the appropriate section below to compile PAASS-LC with [cmake](#cmake) or 
 [ccmake](#ccmake).
 
 ### cmake
 CMake requires that all options be prepends with `-D` then appended with a `=` followed by the value of the option. For 
-example the typical install location would read `-DCMAKE_INSTALL_PREFIX=/opt/paass`. For a full list of these options 
+example the typical install location would read `-DCMAKE_INSTALL_PREFIX=/opt/paass-lc`. For a full list of these options 
 see the [Cmake Flags page](Cmake-Flags). For a standard compilation one would type the following in the `build` 
 directory.
 ```bash
-cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
+cmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass-lc
 ```
 
 ### ccmake
@@ -173,12 +173,12 @@ description about those options. This is an optional package as described [above
  CCMake we can simply invoke it with `ccmake ..` from the `build` directory, but we prefer the following command which 
  sets the install prefix.
 ```bash
-ccmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass
+ccmake .. -DCMAKE_INSTALL_PREFIX=/opt/paass-lc
 ```
 
 If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
 
-## Compiling PAASS
+## Compiling PAASS-LC
 After CMake has completed generating the make file used for compilation we simply need to compile the package using the 
 command `make`. To speed things up we can specify to use multiple threads for compilation with the optional argument 
 `-j [numberOfThreads]`. We indicate that we would like to install the package to the specified install prefix by adding 
@@ -187,26 +187,26 @@ the option `install`.
 make install
 ```
 
-## Autoconfigure PAASS
+## Autoconfigure PAASS-LC
 The CMake files are capable of producing a guess at the configuration files need to run the `poll2` and associated 
 programs. These files are installed to `${CMAKE_INSTALL_PREFIX}/share/config` and can be created by typing the following
- in the `paass/build` directory.
+ in the `paass-lc/build` directory.
 ```bash
 make config
 ```
 
-## Adding PAASS to the Environment
-Finally, after configuration and installation is complete PAASS needs to be added to the path. Traditionally this has 
+## Adding PAASS-LC to the Environment
+Finally, after configuration and installation is complete PAASS-LC needs to be added to the path. Traditionally this has 
 been done by modifying your environment via a `.bash_profile` for example. We suggest instead you make use of 
 [environment-modules](#environment-modules-environment-modules). Be sure to log out and log back in after installation 
 of environment-modules.
 
-After compilation is completed a module file has been created in `/opt/paass/share/modulesfiles/pixieSuite` and we need 
+After compilation is completed a module file has been created in `/opt/paass-lc/share/modulesfiles/pixieSuite` and we need 
 to create a symbolic link to the module search path.
 ```bash
-ln -s /opt/paass/share/modulefiles/pixieSuite ${MODULESHOME}/modulefiles
+ln -s /opt/paass-lc/share/modulefiles/pixieSuite ${MODULESHOME}/modulefiles
 ```
-We can then use the following command to source the PAASS environment
+We can then use the following command to source the PAASS-LC environment
 ```bash
 module load pixieSuite
 ```
