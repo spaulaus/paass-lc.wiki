@@ -2,7 +2,7 @@
 Here you will find information that is useful for developing the software. All developers are expected to read and 
 review these pages.
 
-## [[Git Workflow]]
+## [[Development Workflow]]
 This is the workflow that we use to develop features, fix bugs, and keep the repository in tip-top shape for development and CI. 
 
 ## [[Style Guidelines]]
