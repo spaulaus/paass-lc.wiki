@@ -1,9 +1,9 @@
-# Introduction
 **[Joel Marshall](https://github.com/joelmdev), CEO, [Tusk Software](https://tusksoft.com) graciously provided this document under the MIT License.**
 
 You can obtain the git scripts described in this document from his [official repository](https://github.com/joelmdev/gitscripts). 
 
-We have done some formatting and editing, but the core tenants of the workflow are identical to the original. I updated this with a section about [working with forks](#working-with-forks).
+# Important Information
+I have done some formatting and editing, but the core tenants of the workflow are identical to the original. Joel designed this workflow for single repository use. I've broken this guide into two parts: [Collaborators](#collaborator-workflow) and [Forks](#fork-workflow). <!-- That sounds like some kind of hillbilly game...--> The biggest difference between the two is that Forks will be unable to take advantage of the gitscripts described above. 
 
 # Overview
 The objective of this document is to outline a workflow which will allow multiple developers to develop disparate features simultaneously while keeping version control history as linear as possible and promoting cohesive change sets represented by individual branches. If followed correctly the branching and merging strategies outlined here will ease continuous integration of new feature development into the code base and allow for bugs to be tackled and pushed to production with a minimum of friction. Features can be developed and deployed independent of their development timeline.
@@ -82,7 +82,7 @@ Branches for bug fixes in production. Should be a last resort. Give preference t
 | Naming convention | IssueID |
 | Allow direct commits? | Yes |
 
-# Workflow
+# Collaborator Workflow
 ## Master branch
 The master branch will always contain production ready code. No commits will ever be made directly to master **for any reason.** Advancement of master will be through merges from test and hotfix branches only. Those processes are described shortly. 
 
@@ -300,4 +300,34 @@ git rm --cached myfile.foo
 ```
 This will remove the file from the repository, but not from your filesystem. Keep in mind that this is not a total solution since when other developers pull down your commit *their version of myfile.foo will be deleted!*
 
-# Working with Forks
+# Fork Workflow
+Working with forks requires a little bit more work than working in a single repository. I'll outline the steps for keeping your fork in tip top shape. 
+
+## Initialize your forked repository
+First we'll need to setup the fork so that you can track the changes from the upstream repository. 
+
+### Step 1 - Fork the repository
+Just go to the main repository page and click the fork button at the top. You should probably star and watch while you're there. 
+
+### Step 2 - Add the upstream repository
+We'll now add the upstream repository as a remote. This will allow you to keep your feature branches up-to-date with changes in dev. 
+```bash
+git remote add upstream https://github.com/spaulaus/paass-laughing-conqueror.git
+git fetch --all --prune
+```
+The fetch command will get all the remote branches for you. 
+
+### Step 3 - Checkout upstream/dev
+Now you'll need to checkout upstream/dev. Since we have two remotes the checkout command is a little bit different than normal. The `-b` flag tells checkout that it needs to create a new branch called `dev` and set `dev`'s HEAD to match `upstream/dev`
+```
+git checkout -b upstream-dev upstream/dev
+```
+
+## Working on Features 
+## Step 4 - Create your feature branch
+Before creating the feature branch you will 
+```
+git fetch --all --prune
+git checkout upstream-dev
+git rebase –p origin/dev
+```
