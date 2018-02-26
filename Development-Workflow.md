@@ -3,7 +3,7 @@
 
 You can obtain the git scripts described in this document from his [official repository](https://github.com/joelmdev/gitscripts). 
 
-We have done some formatting and editing, but the core tenants of the workflow are identical to the original. 
+We have done some formatting and editing, but the core tenants of the workflow are identical to the original. I updated this with a section about [working with forks](#working-with-forks).
 
 # Overview
 The objective of this document is to outline a workflow which will allow multiple developers to develop disparate features simultaneously while keeping version control history as linear as possible and promoting cohesive change sets represented by individual branches. If followed correctly the branching and merging strategies outlined here will ease continuous integration of new feature development into the code base and allow for bugs to be tackled and pushed to production with a minimum of friction. Features can be developed and deployed independent of their development timeline.
@@ -299,3 +299,5 @@ enabled = true
 git rm --cached myfile.foo
 ```
 This will remove the file from the repository, but not from your filesystem. Keep in mind that this is not a total solution since when other developers pull down your commit *their version of myfile.foo will be deleted!*
+
+# Working with Forks
