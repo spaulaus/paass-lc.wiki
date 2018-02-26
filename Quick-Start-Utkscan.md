@@ -1,3 +1,6 @@
+# NOTE 
+This page needs to be rewritten to reflect updates to the configuration file and to provide more detailed instructions. 
+
 Here you will find information on how to quickly start using this software. We will be working under the assumption that 
 you have no desire to know the inner workings of the code, but simply want to get some graphs to look at. This guide has 
 the following assumptions: 
@@ -185,7 +188,7 @@ program as you would any other program:
 ./utkscan -i <input file> -c <config file> -o <outputfile>
 ```
 
-##Summary
+## Summary
 This should complete the basics on how to setup and run the code. There are a variety of histograms predefined in the 
 Processors. Remember, under the new framework, you do not have to recompile when you are switching out Processors. 
 Changes to the source code (new histograms, gates, etc.) necessitate compilation.
