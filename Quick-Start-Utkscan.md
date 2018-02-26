@@ -1,6 +1,6 @@
 # NOTE 
 This page needs to be rewritten to reflect updates to the configuration file and to provide more detailed instructions. 
-
+***
 Here you will find information on how to quickly start using this software. We will be working under the assumption that 
 you have no desire to know the inner workings of the code, but simply want to get some graphs to look at. This guide has 
 the following assumptions: 
