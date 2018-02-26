@@ -3,8 +3,8 @@
   * [utkscan](Quick-Start-UTKScan)
 * [[FAQ]]
 * [[Installation]]
-    * [DAQ](Installation)
-    * [Scan](Installing-Utkscan)
+    * [Acquisition](Installation)
+    * [Analysis](Installing-Utkscan)
     * [Third Party Packages](Third-Party-Packages)
 * [[Configuration]]
     * Acquisition
