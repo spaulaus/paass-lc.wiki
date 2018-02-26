@@ -18,7 +18,7 @@
     * [Installation](Troubleshooting-Installation) 
     * [Booting](Troubleshooting-Pixie16msg)
     * [utkscan](Troubleshooting-Utkscan)
-* [[Developers]]
+* [[Developer Handbook]]
     * [[Development Workflow]]
     * [[Style Guidelines]]
     * [[Unit Testing]]
