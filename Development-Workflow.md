@@ -136,7 +136,7 @@ If you are collaborating with multiple developers on a feature branch and you ha
 #### Step 4a - Update Local Only Feature Branch
 If you have not pushed your feature branch to the remote repository, to integrate new work from development into your feature branch, fetch changes from the remote repository and rebase your feature branch on top of development.
 ```
-fetch --all --prune
+git fetch --all --prune
 git checkout dev
 git rebase -p origin/dev
 git checkout feature-[descriptor]
@@ -319,15 +319,48 @@ The fetch command will get all the remote branches for you.
 
 ### Step 3 - Checkout upstream/dev
 Now you'll need to checkout upstream/dev. Since we have two remotes the checkout command is a little bit different than normal. The `-b` flag tells checkout that it needs to create a new branch called `dev` and set `dev`'s HEAD to match `upstream/dev`
-```
+```bash
 git checkout -b upstream-dev upstream/dev
 ```
 
 ## Working on Features 
-## Step 4 - Create your feature branch
-Before creating the feature branch you will 
+You will repeat Step 5 at least daily. You will repeat Step 6 as often as you want to commit your changes to tracking. 
+
+### Step 4 - Create your feature branch
+Before creating the feature branch, make sure you have the latest updates from the upstream dev branch. 
+```bash
+git fetch --all --prune
+git checkout upstream-dev
+git rebase –p upstream/dev
+git branch feature-[descriptor]
+```
+If you intend to merge this into upstream/dev then make sure you follow the naming conventions listed [above](#feature-branches). 
+
+### Step 5 - Keep your feature branch updated
+It's important to keep your feature branch updated with changes to upstream/dev. If you get too far behind you might run into rebase issues, and nobody likes those. I recommend you repeat this step daily. 
+```bash
+git fetch --all --prune
+git checkout upstream-dev
+git rebase -p upstream/dev
+git checkout feature-[descriptor]
+git rebase -p upstream-dev
+```
+
+### Step 6 - Make your changes
+Commit changes to your repository as often as you need/want to. 
+```bash
+git commit -a --author=<author> -m <message>
+```
+### Step 7 - Push changes to your remote branch
+This step assumes that you have not pushed anything to this remote from another local. 
 ```
 git fetch --all --prune
 git checkout upstream-dev
-git rebase –p origin/dev
+git rebase -p upstream/dev
+git checkout feature-[descriptor]
+git rebase -p upstream-dev
+git push origin feature-[descriptor]
 ```
+
+### Step 8 - Create a PR
+Once you're happy with your changes you can create a pull request. 
