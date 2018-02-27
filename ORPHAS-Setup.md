@@ -248,7 +248,7 @@ cd ..
 ```
 cp scripts/* bin/
 ln -s m_setup bin/modu_setup
-``
+```
 Note: It appears that modu_setup has been replaced with m_setup. The link resolves this without having to make modifications to files.
 
 ## Step 20 - Install acq2 (and do some tftp stuff)
