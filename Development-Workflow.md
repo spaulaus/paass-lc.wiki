@@ -351,6 +351,12 @@ Commit changes to your repository as often as you need/want to.
 ```bash
 git commit -a --author=<author> -m <message>
 ```
+If you've created new files and want them tracked you can add them with 
+```bash
+git add <path to file>
+```
+**Note:** Do **not** use the `-A` flag as this can cause git to commit unwanted files to the repository. We had to remove 200 MB text files from the repository due to carelessness using this flag. 
+
 ### Step 7 - Push changes to your remote branch
 This step assumes that you have not pushed anything to this remote from another local. 
 ```
