@@ -41,10 +41,11 @@ mv hhirf/ /usr
 ```
 
 # Install Acquisition
-Go to [ORNL's DAQ support page](www.phy.ornl.gov/computing/daqsupport.html) and download: Acquisition software source (for MVME 5500 with RTEMS) (ftp://ftp.phy.ornl.gov/pub/upak/Linux/data-acquisition/acq2-myriad.tgz)
-(ftp://ftp.phy.ornl.gov/pub/upak/Linux/Data-acquisition/acq2-myriad.tgz) additional link
-In a terminal download the acq2 tar ball to /root/programs
+Go to [ORNL's DAQ support page](www.phy.ornl.gov/computing/daqsupport.html) and download: Acquisition software source for [MVME 5500 with RTEMS](ftp://ftp.phy.ornl.gov/pub/upak/Linux/data-acquisition/acq2-myriad.tgz). If that link doesn't work then try [this](ftp://ftp.phy.ornl.gov/pub/upak/Linux/Data-acquisition/acq2-myriad.tgz) additional link. 
 
+## Step 1 - Prepare the environment
+In a terminal download the acq2 tar ball to /root/programs
+```
 su
 cd ~
 mkdir programs
@@ -53,184 +54,220 @@ mkdir acq2
 wget ftp://ftp.phy.ornl.gov/pub/upak/Linux/data-acquisition/acq2-myriad.tgz
 tar xzf acq2-myriad.tgz -C acq2
 cd acq2
-Remove all object and archive files: 
-
+```
+## Step 2 - Remove all object and archive files: 
+```
 find . -name *.o -exec rm {} \;
 find . -name *.a -exec rm {} \;
 rm -f bin/* lib/* etc/acq_priority
-Build required vme libraries
-
+```
+## Step 3 - Build required vme libraries
+```
 cd vmelib
 make clean
 make install
 cd ..
-
 cd vmexxlib
 make clean
 make install
 cd ..
-Build required acq libraries
-
+```
+## Step 4 - Build required acq libraries
+```
 cd acqlib
-Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
+Edit Makefile to Swap f77 for gfortran. Look for line called FORT.
+```
 #FORT = /usr/bin/f77
 FORT = /usr/bin/gfortran
+```
 Compile
-
+```
 make clean
 make install
 cd ..
-Build required ipc library
-
+```
+## Step 5 - Build required ipc library
+```
 cd ipclib
 make clean
 make install
 cd ..
-Build pacor library
-
+```
+## Step 6 - Build pacor library
+```
 cd Dacq/pacor/lib
+```
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORT = /usr/bin/f77
 FORT = /usr/bin/gfortran
-
-
+```
 compile
-
+```
 make
 cd ..
-Build pacor objects
+```
+## Step 7 - Build pacor objects
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORT = /usr/bin/f77
 FORT = /usr/bin/gfortran
+```
 Compile
-
+```
 make install
 cd ..
-Build the Dacq binaries
-
+```
+## Step 8 - Build the Dacq binaries
+```
 ./makeall
+```
 make acq_priority
+```
 cp acq_priority ../bin
 cp acq_priority ../etc
 cd ..
-Build pacman
-
+```
+## Step 9 - Build pacman
+```
 cd pacman
 make install
 cd ..
-Build scadlib
-
+```
+## Step 10 - Build scadlib
+```
 cd scad/lib
+```
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORTRAN = /usr/bin/f77
 FORTRAN = /usr/bin/gfortran
+```
 Compile
-
+```
 make clean
 make
 cd ..
-
-
-Build scad
+```
+## Step 11 - Build scad
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORTRAN = /usr/bin/f77
 FORTRAN = /usr/bin/gfortran
+```
 Compile
-
+```
 make clean
 make install
 cd ..
-Build scop/lib
-
+```
+## Step 12 - Build scop/lib
+```
 cd scop/lib
+```
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORT = /usr/bin/f77
 FORT = /usr/bin/gfortran
+```
 Compile
-
-Make
+```
+make
 cd ..
-Build scop
+```
+## Step 13 - Build scop
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORT = /usr/bin/f77
 FORT = /usr/bin/gfortran
+```
 Compile
-
+```
 make clean
 make install
 cd ..
-Build tape/scatlib
-
+```
+## Step 14 - Build tape/scatlib
+```
 cd tape/scatlib
+```
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORT = /usr/bin/f77
 FORT = /usr/bin/gfortran
+```
 Compile
-
+```
 make 
 cd ..
-Build tape
+```
+## Step 15 - Build tape
 Edit Makefile swapping f77 for gfortran. Look for line called FORT.
-
+```
 #FORT = /usr/bin/f77
 FORT = /usr/bin/gfortran
+```
 Compile
-
+```
 make clean
 make install
 cd ..
-Build udptoipc
-
+```
+## Step 16 - Build udptoipc
+```
 cd udptoipc
+```
 Compile
-
+```
 make clean
 make install
 cd ..
-Build vmereset
-
+```
+## Step 17 - Build vmereset
+```
 cd vmereset
+```
 Compile
-
+```
 make clean
 make install
 cd ..
-Build vmeterm
-
+```
+## Step 18 - Build vmeterm
+```
 cd vmeterm
+```
 Compile
-
+```
 make
 cp vmeterm ../bin/
 cd ..
-Install scripts to bin folder
-
+```
+## Step 19 - Install scripts to bin folder
+```
 cp scripts/* bin/
 ln -s m_setup bin/modu_setup
-
+``
 Note: It appears that modu_setup has been replaced with m_setup. The link resolves this without having to make modifications to files.
-Install acq2 (and do some tftp stuff)
 
+## Step 20 - Install acq2 (and do some tftp stuff)
+```
 mkdir /usr/acq2
 cp -r bin/ lib/ etc/ doc/ /usr/acq2/
 cd /usr/acq2/etc
 chmod +s acq_priority
-Make module file
-
+```
+## Step 21 - Make module file
+```
 cd $MODULESHOME/modulefiles
+```
 Create a module file
-
+```
 vi orphas
+```
 Put the following text in the module file
-
+```
 #%Module1.0
 ##
 ## modules orphas
@@ -253,40 +290,49 @@ prepend-path LIBRARY_PATH   	$upaktopdir
 prepend-path PATH   	$acq2topdir/bin
 prepend-path LD_LIBRARY_PATH	$acq2topdir/lib
 prepend-path LIBRARY_PATH   	$acq2topdir/lib
+```
 
+## Step 22 - Quit super user
+```
+exit
+```
 
-
-Quit super user
-Add module to .bash-profile
-
+## Step 23 - Add module to .bash-profile
+```
 cd ~
 vi .bash-profile
+```
 Add line:
-
+```
 module load orhpas
-
+```
 Note: Module files can be easily loaded and unloaded using module load and module unload. In addition, one can see what is loaded using module list and which additional modules are available with module avail.
-Configure tftp Server
-Copy the ralf file to the tftpboot folder and create a symbolic link:
 
+## Step 24 - Configure tftp Server
+Copy the ralf file to the tftpboot folder and create a symbolic link:
+```
 su
 cd ~/programs/acq2/rtems/vmeacq/o-optimize
 cp vmeacq.ralf /var/lib/tftpboot/
 cd /var/lib/tftpboot
 ln -s vmeacq.ralf vmeacp.bin
-Modify the firewall to permit tftp traffic:
+```
 
+## Step 26 - Modify the firewall to permit tftp traffic:
+```
 firewall-cmd --add-service tftp
 firewall-cmd --permanent --add-service tftp
 Enable the tftp service at boot:
 
 systemctl enable tftp.socket
 systemctl daemon-reload
+```
 
-Install xinetd
+## Step 27 - Install xinetd
 Set location of file for tftp (eg /home/tftpboot) in /etc/xinetd.d/tftp
 
 File should look like:
+```
 Service tftp
 {
     socket_type   	 = dgram
@@ -303,9 +349,15 @@ Service tftp
     cps   		 = 100 2
     flags   		 = IPv4
 }
-Run xinetd
-Configure dhcp Server
+```
+Run 
+```
+xinetd
+```
+
+## Step 28 - Configure dhcp Server
 Edit /etc/dhcp/dhcpd.conf to add addresses for the MVME. A preconfigured file is available with many MVMEs listed. To manually add an MVME add the following lines, replacing XX, YY, and the MAC addresses AA:BB:CC:DD:EE:FF and 00:11:22:33:44:55 to the correct values for the MVME you would like to communicate with: 
+```
 ddns-update-style none;
 subnet 192.168.13.0 netmask 255.255.255.0 {
 	option routers 192.168.13.1;
@@ -320,7 +372,9 @@ host vmeXXb {
 	fixed-address 192.168.13.YY;
 	filename "vmeacq.bin";
 }
+```
 For example, for vme54 you would have:
+```
 ddns-update-style none;
 subnet 192.168.13.0 netmask 255.255.255.0 {
 	option routers 192.168.13.1;
@@ -335,7 +389,8 @@ host vme54b {
 	fixed-address 192.168.13.5;
 	filename "vmeacq.bin";
 }
-Install dhcp as service starting at boot.
+```
+## Step 29 - Install dhcp as service starting at boot.
 systemctl enable dhcpd
 systemctl daemon-reload
 Prepare to Acquire
