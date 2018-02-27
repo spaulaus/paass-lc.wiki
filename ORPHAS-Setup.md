@@ -391,38 +391,43 @@ host vme54b {
 }
 ```
 ## Step 29 - Install dhcp as service starting at boot.
+```
 systemctl enable dhcpd
 systemctl daemon-reload
-Prepare to Acquire
+```
+## Step 30 - Prepare to Acquire
 Ensure that the MVME being used is listed in /etc /hosts, the following line should be present, where XX and YY and replaced with the correct values:
-
+```
 192.168.13.YY vmeXX.phys.ornl.gov vmeXX
-
+```
 For example the entry for vme54 would read:
-
+```
 192.168.13.5 vme54.phys.ornl.gov vme54
-
+```
 Note: vme60 and beyond are not currently registered in acq2/ipclib/ipckeys.h. Using any of these MVMEs will result in the following message when starting pacman:
-
- Servername is: vme60
+```
+Servername is: vme60
 Processor vme60:  Nonexistent ACQ Resource set
-
+```
 To resolve this ipckeys.h needs to be extended to add the additional resource, this may fail if the memory addresses overlap. The acq2 package will then need to be recompiled and installed. We suggest instead using vme54 for all standalone systems. Simply swap the name in /etc/hosts to vme54 for any vme module. For example vme60 which has IP addres 192.168.13.12 would read:
-
+```
 192.168.13.5 vme54.phys.ornl.gov vme54 #Actually vme60
 192.168.13.12 vme60.phys.ornl.gov vme60 #Actually vme60
+```
 (both lines are needed)
-Configure the environment. As the daq user make an experiment folder and set the following environment variables:
-
+## Step 31 - Configure the environment. 
+As the daq user make an experiment folder and set the following environment variables:
+```
 mkdir exp
 cd exp
 export VME=vme54
 export EXPT=test
-
+```
 Note: As discussed above we use vme54 for all standalone systems. Be sure that the /etc/hosts is configured correctly.
-Start pacman:
-
+## Step 32 - Start pacman
+```
 pacman
+```
 Load the pac file (These files usually end in .pac, but no extension is needed when typing the command.):
 
 pacor pacfile l
