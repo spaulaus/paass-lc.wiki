@@ -6,7 +6,7 @@
     * [Acquisition](Installation)
     * [Analysis](Installing-Utkscan)
     * [Third Party Packages](Third-Party-Packages)
-* [[Configuration]]
+* Configuration
     * Acquisition
         * [Firmware](Pixie-Firmware-Information)
         * [Parameters](Pixie16-Parameters)
