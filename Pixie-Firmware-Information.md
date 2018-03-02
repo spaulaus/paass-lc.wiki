@@ -30,9 +30,11 @@ precedes it. For example, R34689 will have the same structure as 34688.
 | 30474 | July 28, 2014      | 100, 250, 500 | 12, 14 |
 | 30980 | October 1, 2014    | 100, 250, 500 | 12, 14 |
 | 30981 | October 1, 2014    | 100, 250, 500 | 12, 14 |
+| 34455 | April 11, 2016     | 250 | 14 |
 | 34688 | November 24, 2016  | 100, 250, 500 | 12, 14, 16 |
 
 **NOTE : 30474, 30980, 30981 have identical data formats.**
+**NOTE : 34455 and 34688 have identical data formats**
 
 # Specific firmware versions
 These firmware revisions were developed specifically for an experiment or for a detector system.
