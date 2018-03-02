@@ -34,6 +34,7 @@ precedes it. For example, R34689 will have the same structure as 34688.
 | 34688 | November 24, 2016  | 100, 250, 500 | 12, 14, 16 |
 
 **NOTE : 30474, 30980, 30981 have identical data formats.**
+
 **NOTE : 34455 and 34688 have identical data formats**
 
 # Specific firmware versions
