@@ -1,3 +1,10 @@
+# Current Build Status
+Branch | Build status
+---------|-------------:
+Master | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=master)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
+Test | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=test)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
+Dev | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=dev)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
+
 # Introduction
 The **PAASS - Laughing Conqueror** provides a harmonized data acquisition and analysis framework. The software programs have a consistent look and feel. For adventurous developers, we provide a Skeleton you can use to flesh out a unique data analysis program.
 
@@ -21,10 +28,16 @@ The lead Development Team has worked on the original software for a combined 12 
 
 ### Contributors
 This code is the work of many people, their names are (hopefully) documented in the codes they wrote.
+### Data Acquisition Development
+  * R. Grzywacz
+  * D. T. Miller
+  * C. Thornsberry
+  * K. Smith
+  * S. V. Paulauskas
 
-# Current Build Status
-Branch | Build status
----------|-------------:
-Master | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=master)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
-Test | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=test)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
-Dev | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=dev)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
+### Data Analysis Development
+  * R. Grzywacz
+  * S. N. Liddick
+  * D. T. Miller
+  * S. V. Paulauskas
+  * K. A. Miernik
