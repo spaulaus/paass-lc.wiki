@@ -1,9 +1,9 @@
 # Current Build Status
 Branch | Build status
 ---------|-------------:
-Master | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=master)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
-Test | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=test)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
-Dev | [![Build Status](https://travis-ci.org/spaulaus/paass-laughing-conqueror.svg?branch=dev)](https://travis-ci.org/spaulaus/paass-laughing-conqueror)
+Master | [![Build Status](https://travis-ci.org/spaulaus/paass-lc.svg?branch=master)](https://travis-ci.org/spaulaus/paass-lc)
+Test | [![Build Status](https://travis-ci.org/spaulaus/paass-lc.svg?branch=test)](https://travis-ci.org/spaulaus/paass-lc)
+Dev | [![Build Status](https://travis-ci.org/spaulaus/paass-lc.svg?branch=dev)](https://travis-ci.org/spaulaus/paass-lc)
 
 # Introduction
 **This software is not maintained or supported by the University of Tennessee!!**
