@@ -193,3 +193,5 @@ The value of `NSMULTIPLIER` should be adjusted so that the time between successi
 The communication between the computer and the module is too fast. 
 ### Solution
 The value of `NSMULTIPLIER` should be adjusted so that the time between successive writes is around 2 us. See [[Pixie-Booting-Procedure]] for more information.
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/troubleshooting/booting?pixel)](https://github.com/spaulaus/ga-beacon)
