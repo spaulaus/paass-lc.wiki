@@ -1,4 +1,4 @@
-#Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/troubleshooting/installation?pixel)](https://github.com/spaulaus/ga-beacon)
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/troubleshooting/installation?pixel)](https://github.com/spaulaus/ga-beacon)
 The following error message may appear while tring to install the software 
 from the repository. Most commonly these errors are due to missing 
 dependencies or not following the [installation guide](Installation) properly 
