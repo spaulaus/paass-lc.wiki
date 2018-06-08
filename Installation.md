@@ -1,4 +1,4 @@
-# Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/installation?pixel)](https://github.com/spaulaus/ga-beacon)
 The following page provides information about how to install PAASS-LC on a new system. This guide will cover installation 
 of the PLX and XIA APIs and PAASS-LC. If issues are encountered that are not explained here see [Installation Troubleshooting](Troubleshooting-Installation).
 
