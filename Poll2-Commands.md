@@ -34,3 +34,5 @@ This page give a description of the various commands available in poll2.
 * quit                - Close the program
 * help (h)            - Display this dialogue
 * version (v)         - Display Poll2 version information
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/configuration/acquisition/poll2/commands?pixel)](https://github.com/spaulaus/ga-beacon)
