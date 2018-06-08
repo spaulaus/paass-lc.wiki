@@ -1,4 +1,4 @@
-# Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/developer-handbook/unittests?pixel)](https://github.com/spaulaus/ga-beacon)
 Unit tests test functions. Functions have the same definition as in mathematics : F(X) = Y. The unit test will check to 
 make sure that this equation always holds true. 
 
