@@ -217,3 +217,4 @@ The sshd is installed by default, but is inactive. The respective commands to st
 systemctl enable sshd
 systemctl start sshd
 ```
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/third-party-packages?pixel)](https://github.com/spaulaus/ga-beacon)
