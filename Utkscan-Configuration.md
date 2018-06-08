@@ -1,4 +1,4 @@
-# Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/configuration/analysis/utkscan?pixel)](https://github.com/spaulaus/ga-beacon)
 Utkscan requires a configuration file. This guide will walk you through all of the various nodes that can be present 
 in the file. 
 
