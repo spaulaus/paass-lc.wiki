@@ -1,4 +1,4 @@
-#Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/utkscan/xml-config?pixel)](https://github.com/spaulaus/ga-beacon)
 The configuration of the code is now handled solely through an XML file. The old style of map files have been deprecated and are no longer supported in the main versions of the code. We summarize here the various sections of the configuration that you will encounter. There is an example configuration file: config/Config.xml.example.
 
 #Link the proper Config.xml
