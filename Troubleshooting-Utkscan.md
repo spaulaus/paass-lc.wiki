@@ -23,3 +23,5 @@ your setup. Example:
 ```
 Where `XX` should be changed to be the highest numbered module in your system
 (start counting with 0).
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/troubleshooting/utkscan?pixel)](https://github.com/spaulaus/ga-beacon)
