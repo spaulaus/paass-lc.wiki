@@ -1,4 +1,4 @@
-# NOTE 
+# NOTE [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/quick-start-utk?pixel)](https://github.com/spaulaus/ga-beacon)
 This page needs to be rewritten to reflect updates to the configuration file and to provide more detailed instructions. 
 ***
 Here you will find information on how to quickly start using this software. We will be working under the assumption that 
