@@ -43,3 +43,4 @@ This code is the work of many people, their names are (hopefully) documented in 
   * D. T. Miller
   * S. V. Paulauskas
   * K. A. Miernik
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/home?pixel)](https://github.com/spaulaus/ga-beacon)
