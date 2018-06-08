@@ -1,4 +1,4 @@
-#Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/plx?pixel)](https://github.com/spaulaus/ga-beacon)
 The host computer communicates with the Pixie modules via PLX drivers 9054. Before you can boot the modules you will have to install and load this driver. We will assume that the PLX drivers are already compiled and ready for use since they are a required component before you can install the DAQ software. 
 
 #Manually Load Drivers
