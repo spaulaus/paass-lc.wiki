@@ -442,3 +442,5 @@ Set Baud rate to 9600, IRQ to 8, no parity and no hardware or software flow cont
 To setup ssh server, run:
 systemctl start sshd.service
 systemctl enable sshd.service
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/how-to/orphas-setup?pixel)](https://github.com/spaulaus/ga-beacon)
