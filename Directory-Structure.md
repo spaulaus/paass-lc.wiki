@@ -1,4 +1,4 @@
-# Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/directory-structure?pixel)](https://github.com/spaulaus/ga-beacon)
 This page provides a brief explanation of the directory structure. It helps users understand where to find what 
 they're looking for (hopefully).  
 # Root Directory
