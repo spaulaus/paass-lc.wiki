@@ -1,4 +1,4 @@
-# Developers
+# Developers [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/developer-handbook?pixel)](https://github.com/spaulaus/ga-beacon)
 Here you will find information that is useful for developing the software. All developers are expected to read and 
 review these pages.
 
