@@ -1,4 +1,4 @@
-#Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/cmake/guide?pixel)](https://github.com/spaulaus/ga-beacon)
 CMake provides us with a flexible build platform allowing relatively simple compiling on a large number of systems. 
 We are able to perform more robust checks for prerequisites **before** the compilation of the program begins. 
 The files that are used to build are significantly simpler to understand and read. There are **more** files 
