@@ -1,4 +1,4 @@
-#Template
+# Template [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/how-to/create-an-experiment-processor?pixel)](https://github.com/spaulaus/ga-beacon)
 As an example, take a look at the Template experiment processor [header](https://github.com/pixie16/paass/blob/master/Scan/utkscan/experiment/include/TemplateExpProcessor.hpp) and [source](https://github.com/pixie16/paass/blob/master/Scan/utkscan/experiment/source/TemplateExpProcessor.cpp). 
 
 #Naming the new Processor
