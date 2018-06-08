@@ -16,4 +16,6 @@ for more information.
 ## utkscan
 utkscan has a number of legacy quirks that one must keep in mind while trying
 to analyze data. You can find a list of common problems 
-[here](Troubleshooting-Utkscan).   
+[here](Troubleshooting-Utkscan).
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/troubleshooting?pixel)](https://github.com/spaulaus/ga-beacon)
