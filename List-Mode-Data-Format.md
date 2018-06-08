@@ -1,4 +1,4 @@
-#Introduction
+# Introduction [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/pixie16/list-mode-data?pixel)](https://github.com/spaulaus/ga-beacon)
 The list mode data format is at minimum 4 words per channel. Options in the 
 Channel CSRA allow the user to output more information on the signal as well 
 as traces. The format of the list mode data is firmware dependent, make sure 
