@@ -1,4 +1,4 @@
-# General Information
+# General Information [![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/configuration/acquisition/firmware?pixel)](https://github.com/spaulaus/ga-beacon)
 We obtain the firmware for the Pixie16 modules directly from XIA. The firmware contains proprietary information. If 
 you are working with the UTK group, you may be able to obtain a copy of the firmware from your contact. Otherwise you 
 will need to contact XIA directly. 
