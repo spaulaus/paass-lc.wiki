@@ -212,3 +212,5 @@ stretch the external global validation trigger pulse.
 This is the user channel parameter ChanTrigStretch (DSP parameter 
 ChanTrigStretch). It can be adjusted between 8 ns and 32.760 us. It is used 
 to stretch the channel validation trigger pulse.
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/configuration/acquisition/pixie16/trigger-configuration?pixel)](https://github.com/spaulaus/ga-beacon)
