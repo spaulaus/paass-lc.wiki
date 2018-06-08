@@ -36,3 +36,5 @@ A nice user interface is provided with the ccmake utility.
 ```
 ccmake /path/to/paass
 ```
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/cmake/flags?pixel)](https://github.com/spaulaus/ga-beacon)
