@@ -17,3 +17,5 @@ The first thing that one needs to do is obtain some traces to analyze. If you ar
 
 #Fitting the Trace
 Now that you have some traces to fit you can fit them with [a trace fitting program](https://github.com/spaulaus/TraceFitting). This program is based on [ROOT](https://root.cern.ch/). As is the case in utkscan the waveform range is referenced from the maximum value. For example, a range of [5,10] would give you five samples before the maximum value and ten samples after the maximum. This range is generally sufficient for plastic scintillator signals. The trace can also be accomplished 
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/how-to/setup-high-res-timing?pixel)](https://github.com/spaulaus/ga-beacon)
