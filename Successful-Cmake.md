@@ -41,3 +41,5 @@
 -- Generating done
 
 -- Build files have been written to: /home/svpaulauskas/programs/sources/pixie_scan/build
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/cmake/success?pixel)](https://github.com/spaulaus/ga-beacon)
