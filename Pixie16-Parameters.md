@@ -83,3 +83,5 @@ This parameter is the most critical for the energy computation. It compensates f
 | TRIGGER_THRESHOLD    | 2      | 4             | 60          | 40          | 5     | 60    | 25    | 100   | 20    | 200   |
 
 **NOTE 1 - These parameters are all given in us.**
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/configuration/acquisition/pixie16/parameters?pixel)](https://github.com/spaulaus/ga-beacon)
