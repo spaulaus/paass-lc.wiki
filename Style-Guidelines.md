@@ -61,3 +61,5 @@ vs. energy (x))
 * Indentation will be done with 4 spaces, do not use a tab character. Ensure that your editor is setup to replace 
 tabs with spaces!!
 * Lines are no more than 130 characters long.
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/developer-handbook/style?pixel)](https://github.com/spaulaus/ga-beacon)
