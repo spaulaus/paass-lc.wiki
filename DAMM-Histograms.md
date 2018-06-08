@@ -11,3 +11,5 @@ DAMM requires two input files, and a third is often produced.
 
 There exist a number of utility programs to make modifications to DAMM files including:
 * hisadd
+
+[![Analytics](https://beaconimagepaass.appspot.com/UA-116276466-2/wiki/damm?pixel)](https://github.com/spaulaus/ga-beacon)
