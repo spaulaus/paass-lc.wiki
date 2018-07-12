@@ -35,17 +35,18 @@ Some standard packages that are not installed by default but that are required i
 * [git](https://git-scm.com/)
 * [cmake](https://cmake.org/)
 * [ncurses-devel](https://www.gnu.org/software/ncurses/ncurses.html)
+* [root](Third-Party-Packages#cern-root)
+* [gsl-devel](https://www.gnu.org/software/gsl/)
 
 You can install all of the required packages at once with the following command:
 ```bash
-yum install gcc gcc-c++ kernel-devel git cmake ncurses-devel
+yum install gcc gcc-c++ kernel-devel git cmake ncurses-devel gsl-devel gsl libroot*
 ```
 
 ## Highly Recommended Packages
 These are packages that are not explicitly necessary to build and run PAASS-LC, but provided a significant reduction in 
 difficulty or provide enhanced features.
 * [ccmake](Third-Party-Packages#cmake-curses-interface-ccmake)
-* [root](Third-Party-Packages#cern-root)
 * [environment-modules](Third-Party-Packages#environment-modules-environment-modules)
 
 You can install all of the required packages at once with the following command:
