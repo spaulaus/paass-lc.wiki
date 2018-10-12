@@ -189,7 +189,7 @@ make install
 You can speed the compilation up by using multiple threads: `-j [numberOfThreads]`. 
 
 ## Step 5 - Auto-configure the Acquisition
-During the build CMake finds the XIA API, firmware, and PLX API. It uses this information to construct a Pixie-16 configuration file called `pixie.cfg`. The configuration files are generated using 
+During the build CMake finds the XIA API, firmware, and PLX API. It uses this information to construct a Pixie-16 configuration file called `pixie-cfg.xml`. The configuration files are generated using 
 ```bash
 make config
 ```
