@@ -121,6 +121,7 @@ cd ${HOME}
 git clone https://github.com/spaulaus/xia-api.git
 cd xia-api
 mkdir build
+cd build
 cmake ../ -DCMAKE_INSTALL_PREFIX=/opt/
 make install -j4
 ```
