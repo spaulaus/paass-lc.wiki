@@ -27,8 +27,8 @@ downloading the FPGA configuration words might be less than expected. So I agree
 trial and error, unfortunately.
 
 # Changing NSMULTIPLIER
-1. Edit the value of NSMULTIPLER in `/opt/xia/current/software/sys/pixie16sys_defs.h`
-2. Recompile the software in `/opt/xia/current/software/` to generate the updated libPixie16Sys.a
+1. Edit the value of NSMULTIPLER in `/root/xia-api/software/sys/include/pixie16sys_defs.h`
+2. Recompile the software in `/opt/xia/` to generate the updated libPixie16Sys.a. Do this by building with ccmake ../ -DCMAKE_INSTALL_PREFIX=/opt/ and toggle the flag USE_USLEEP to ON (you may have to select the advanced view in ccmake by pressing 't').
 3. Recompile and reinstall PAASS to link to the new libraries. Use the following commands in the PAASS build directory.
 ```
 make clean
