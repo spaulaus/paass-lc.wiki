@@ -1,11 +1,11 @@
 A special thanks to H. Tan of XIA, LLC. for providing this information.
 
-#Updates to the CPLD
+# Updates to the CPLD
 XIA found a fix for the issue described below. It involves reprogramming the CPLDs on the modules. This fix was 
 released on September 7, 2016. If you have bought Pixie16 modules before that date, it's highly suggested you contact
 XIA for support on how to update your modules.  
 
-#Booting Procedure
+# Booting Procedure
 The booting of the Pixie-16 works like this: the host computer sends the FPGA configuration words (stored in the 
 firmware files) to the onboard CPLD word by word with a software controlled delay between two consecutive words; the 
 CPLD receives the FPGA configuration word and then converts it into a serial data stream and programs the serial data 
@@ -26,7 +26,7 @@ the returned value by the function get_ns_per_cycle might be skewed to the high 
 downloading the FPGA configuration words might be less than expected. So I agree it might still involve some form of 
 trial and error, unfortunately.
 
-#Changing NSMULTIPLIER
+# Changing NSMULTIPLIER
 1. Edit the value of NSMULTIPLER in `/opt/xia/current/software/sys/pixie16sys_defs.h`
 2. Recompile the software in `/opt/xia/current/software/` to generate the updated libPixie16Sys.a
 3. Recompile and reinstall PAASS to link to the new libraries. Use the following commands in the PAASS build directory.
@@ -34,4 +34,3 @@ trial and error, unfortunately.
 make clean
 make install
 ```
-
