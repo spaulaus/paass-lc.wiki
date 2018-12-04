@@ -1,16 +1,16 @@
 # Current Build Status
 Branch | Build status
 ---------|-------------:
-Master | [![Build Status](https://travis-ci.org/spaulaus/paass-lc.svg?branch=master)](https://travis-ci.org/spaulaus/paass-lc)
-Test | [![Build Status](https://travis-ci.org/spaulaus/paass-lc.svg?branch=test)](https://travis-ci.org/spaulaus/paass-lc)
-Dev | [![Build Status](https://travis-ci.org/spaulaus/paass-lc.svg?branch=dev)](https://travis-ci.org/spaulaus/paass-lc)
+Master | [![Build Status](https://travis-ci.org/spaulaus/dolosse.svg?branch=master)](https://travis-ci.org/spaulaus/dolosse)
+Test | [![Build Status](https://travis-ci.org/spaulaus/dolosse.svg?branch=test)](https://travis-ci.org/spaulaus/dolosse)
+Dev | [![Build Status](https://travis-ci.org/spaulaus/dolosse.svg?branch=dev)](https://travis-ci.org/spaulaus/dolosse)
 
 # Introduction
 **This software is not maintained or supported by the University of Tennessee!!**
 
-The **PAASS - Laughing Conqueror** provides a harmonized data acquisition and analysis framework. The software programs have a consistent look and feel. For adventurous developers, we provide a Skeleton you can use to flesh out a unique data analysis program.
+The **Dolosse** provides a harmonized data acquisition and analysis framework. The software programs have a consistent look and feel. For adventurous developers, we provide a Skeleton you can use to flesh out a unique data analysis program.
 
-We forked **PAASS - Laughing Conqueror** from the [main repository](https://github.com/pixie16/paass) to achieve different development goals : 
+We forked **Dolosse** from the [main repository](https://github.com/pixie16/paass) to achieve different development goals : 
 
 1. Create a scientific software package that adheres to modern programming practices. 
 2. Create tests for the acquisition and analysis software to ensure accurate results. 
@@ -29,7 +29,7 @@ The lead Development Team has worked on the original software for a combined 12 
 * [spaulaus](https://github.com/spaulaus)
 
 ### Contributors
-This code is the work of many people, their names are (hopefully) documented in the codes they wrote.
+This code is the work of many people, their names are documented in the codes they wrote.
 ### Data Acquisition Development
   * R. Grzywacz
   * D. T. Miller
