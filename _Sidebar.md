@@ -1,4 +1,4 @@
-* [[Dolosse-Home]]
+* [[Dolosse]]
 * [[Quick Start]]
   * [utkscan](Quick-Start-UTKScan)
 * [[FAQ]]
