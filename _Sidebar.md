@@ -1,7 +1,7 @@
 * [[Dolosse]]
 * [[Quick Start]]
   * [utkscan](Quick-Start-UTKScan)
-* [[FAQ]]
+* [FAQ](https://groups.google.com/forum/#!forum/dolosse)
 * [[Installation]]
     * [Acquisition](Installation)
     * [Analysis](Installing-Utkscan)
