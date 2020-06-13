@@ -1,22 +1,22 @@
 There are two categories of packages those required to install PAASS and those that extend functionality. 
 * [Required Packages](#required-packages)
- * [gcc](#gnu-compiler-collection-gcc)
- * [gcc-c++](#gnu-compiler-collection-gcc-c)
- * [kernel-devel](#kernel-development-package-kernel-devel)
- * [git](#git-version control-git)
- * [cmake](#cmake-cmake)
- * [ncurses-devel](#new-curses-ncurses-devel)
+    * [gcc](#gnu-compiler-collection-gcc)
+    * [gcc-c++](#gnu-compiler-collection-gcc-c)
+    * [kernel-devel](#kernel-development-package-kernel-devel)
+    * [git](#git)
+    * [cmake](#cmake-cmake)
+    * [ncurses-devel](#new-curses-ncurses-devel)
+    * [root](#cern-root-root)
 * [Highly Recommended Packages](#highly-recommended-packages)
- * [ccmake](#cmake-curses-interface-ccmake)
- * [root](#cern-root-root)
- * [environment-modules](#environment-modules-environment-modules)
+    * [ccmake](#cmake-curses-interface-ccmake)
+    * [environment-modules](#environment-modules-environment-modules)
 
 # Required Packages
 Some standard packages that are not installed by default but that are required include the following:
 * [gcc](#gnu-compiler-collection-gcc)
 * [gcc-c++](#gnu-compiler-collection-gcc-c)
 * [kernel-devel](#kernel-development-package-kernel-devel)
-* [git](#git-version control-git)
+* [git](#git)
 * [cmake](#cmake-cmake)
 * [ncurses-devel](#new-curses-ncurses-devel)
 
@@ -45,7 +45,7 @@ yum install kernel-devel
 ```
 **NOTE** This package is called `linux-headers-general` on Debian systems such as Ubuntu.
 
-## git Version Control (git)
+## git
 The version control tool git is used to manage development of PAASS. Those users updating their PAASS distribution or those who modifying or extending functionality will want to use git. The following command will install the package:
 ```
 yum install git
